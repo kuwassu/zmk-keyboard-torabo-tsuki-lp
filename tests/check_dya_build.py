@@ -22,6 +22,28 @@ assert chain(ball)[-1][0].endswith('/mouse_runtime_input_processor')
 assert chain(pad)[-1][0].endswith('/pad_runtime_input_processor')
 for name in ('win-gesture-mouse','mac-gesture-mouse','tab-gesture-mouse'):
     assert all('runtime_input_processor' not in p[0] for p in chain(ball.children[name]))
+assert ball.children['mac-gesture-mouse'].props['layers'].val == [9]
+mac_gestures = edt.get_node('/zip_mac_mouse_gesture')
+for direction, usage in (('left', 0x50), ('right', 0x4f), ('large', 0x09), ('small', 0x06)):
+    macro = mac_gestures.children[f'window_{direction}'].props['bindings'].val[0].controller
+    assert f'mac_window_{direction}' in macro.labels
+    # Keyboard usages: 0xe4 is right Ctrl; 0x39 is Caps Lock.
+    sequence = [
+        ('macro_press', ()),
+        ('kp', (0x000700e4,)),
+        ('kp', (0x00070039,)),
+        ('macro_tap', ()),
+        ('kp', (0x00070000 | usage,)),
+        ('macro_release', ()),
+        ('kp', (0x00070039,)),
+        ('macro_wait_time', (0,)),
+        ('kp', (0x000700e4,)),
+    ]
+    bindings = macro.props['bindings'].val
+    assert len(bindings) == len(sequence)
+    for binding, (label, params) in zip(bindings, sequence):
+        assert label in binding.controller.labels and tuple(binding.data.values()) == params, macro.name
+print('PASS: Mac window gestures hold right Ctrl and Caps Lock through the action key')
 for name,divisor in (('win-scroller',2),('mac-scroller',12)):
     entries=chain(ball.children[name])
     assert entries[-2][0].endswith('/scroll_runtime_input_processor')

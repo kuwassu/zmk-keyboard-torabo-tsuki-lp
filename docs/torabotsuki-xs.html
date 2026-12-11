@@ -134,7 +134,7 @@
     </div>
     <details class="setup-notes"><summary>日英切替の補足と代替案</summary><p>現在の配列では、S＋Fで英数、J＋Lでかなへ直接切り替えます。MacのSpace右隣は、短押しで左Ctrl、長押しでFキーの配列です。</p><p>追加ソフトを使わない代替案として、ZMKから右Ctrl＋Spaceを送る <code>&amp;lt 9 RC(SPACE)</code> があります。ただしmacOSの入力ソース切替を呼ぶ方法で、選択表示や待ちが生じます。Windowsの半角／全角と同じ即時トグルの代替にはなりません。現在のキーマップには適用していません。</p><p>macOS標準のCapsによる入力切替も利用できますが、上のCaps → Globeとの併用は割り当てを調整する必要があります。親指ShiftからCapsは送信しません。</p></details>
     <details class="setup-notes"><summary>画面ズームを使う場合</summary><p>Macの「システム設定 → アクセシビリティ → ズーム機能」で「スクロールジェスチャと修飾キーを使って拡大縮小」を有効にし、使用する修飾キーを選びます。</p></details>
-    <details class="setup-notes"><summary>Globeキーとショートカットの補足</summary><p>配置ジェスチャーは右Ctrl＋Capsと方向キーなどを送信します。Mac用マクロ名は <code>mac_window_*</code>、表示ラベルは <code>MAC_WINDOW_*</code>（LEFT／RIGHT／SMALL／LARGE）です。Caps → Globeの割り当てを使う前提です。ZMKの <code>&amp;kp GLOBE</code> はApple純正のFn／Globeを完全には再現しません。</p><p><a href="https://support.apple.com/ja-jp/guide/mac-help/mchlp1011/mac">Apple：修飾キーの設定</a> ／ <a href="https://zmk.dev/docs/keymaps/list-of-keycodes">ZMK：キー仕様</a></p></details>
+    <details class="setup-notes"><summary>Macでウィンドウが動かないとき</summary><p><kbd>Q＋W＋E</kbd> → <strong>Spaceの右隣を長押し</strong> → 右ボールを動かします。ポインターが動き続ける場合はF配列（L9）に入れているか確認します。左右で文書の先頭・末尾に飛ぶ場合は、右Ctrlが効かずGlobe＋矢印になったときの動作と一致します。修正版の右側ファームウェアと、このキーボードのCaps Lock → Globeの設定を確認してください。</p><p><a href="https://support.apple.com/ja-jp/guide/mac-help/mchlp1011/mac">Apple：修飾キーの設定</a> ／ <a href="https://support.apple.com/ja-jp/guide/mac-help/mchl9674d0b0/mac">Apple：ウィンドウ配置のショートカット</a></p></details>
   </section>
 
   <section id="dev-notes" aria-labelledby="dev-title">
@@ -148,6 +148,8 @@
     <details class="technical-notes"><summary>ジェスチャー・スクロールの仕様と確認項目</summary>
       <p>タブ切替はL3、ウィンドウ配置はL8／L9、スクロールはL10／L11。数字・記号配列でも親指Shift保持でタブ切替を使えます。F・Enterの操作は親指Shiftより優先。タブ切替の上下は未割当で、解除時に途中の動きをリセットします。</p>
       <p>ジェスチャーは <code>stroke-size=100</code>、<code>gesture-cooldown-ms=100</code>、eager mode。右ボールの処理は <code>boards/shields/torabo_tsuki_lp/torabo_tsuki_lp_right.overlay</code>、送信キーは <code>config/keymap.keymap</code> を参照します。</p>
+      <p>Macの <code>mac_window_*</code> マクロは右Ctrl → Capsの順に押し、←／→／F／CのいずれかをタップしてからCaps → 右Ctrlの順に離します。右Ctrlを単独キーとして保持することで、次のキーを送っても修飾が外れません。表示ラベルは <code>MAC_WINDOW_*</code> です。</p>
+      <p>書き込み後はFinderなどで、L9を保持して右ボールを左／右へ動かすと左右の配置、上で画面を埋める、下で中央に配置できることを確認します。連続して操作し、L9を離したあとにポインターと通常入力が戻ることも確認します。</p>
       <p>タブ切替ビヘイビアの引数は <code>two_param.yaml</code> から継承する <code>param1</code>（Windows）と <code>param2</code>（Mac）です。<code>binding-cells</code> の名前を上書きするとZephyrのdevicetree生成で失敗します。</p>
       <p>H／J／Kの軸選択はEnterを離すまで保持し、次回は自由に戻ります。U／Oは明るさ−／＋、M／,／.は音量−／ミュート／＋、Tab位置は再生・停止です。</p>
       <p>書き込み後の確認：Windows／Macの基本・数字・記号配列で左右のタブ切替、Macの右Ctrl／Windowsの左Ctrl送信、配列の往復切替後の動作を確認します。未割当の上下、解除後のポインター復帰、途中の動きのリセット、F・Enterの優先、H／J／Kの保持と解除、左パッドが軸制限の影響を受けないことも確認します。実機動作は未確認です。</p>
