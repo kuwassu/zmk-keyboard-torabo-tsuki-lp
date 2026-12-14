@@ -86,6 +86,22 @@
             require-prior-idle-ms = <0>;
         };
 
+        half_width_space {
+            bindings = <&kp LS(SPACE)>;
+            key-positions = <36 39>;
+            layers = <0 1>;
+            timeout-ms = <100>;
+            require-prior-idle-ms = <0>;
+        };
+
+        win_ctrl_enter {
+            bindings = <&kp RC(ENTER)>;
+            key-positions = <19 38>;
+            layers = <0>;
+            timeout-ms = <100>;
+            require-prior-idle-ms = <0>;
+        };
+
         win_close {
             bindings = <&kp LA(F4)>;
             key-positions = <10 11 12>;

@@ -606,6 +606,33 @@ const KEYMAP = {
       "require-prior-idle-ms": 0
     },
     {
+      "name": "half_width_space",
+      "binding": "&kp LS(SPACE)",
+      "positions": [
+        36,
+        39
+      ],
+      "layers": [
+        0,
+        1
+      ],
+      "timeout-ms": 100,
+      "require-prior-idle-ms": 0
+    },
+    {
+      "name": "win_ctrl_enter",
+      "binding": "&kp RC(ENTER)",
+      "positions": [
+        19,
+        38
+      ],
+      "layers": [
+        0
+      ],
+      "timeout-ms": 100,
+      "require-prior-idle-ms": 0
+    },
+    {
       "name": "win_close",
       "binding": "&kp LA(F4)",
       "positions": [
