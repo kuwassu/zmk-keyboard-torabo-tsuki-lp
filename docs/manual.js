@@ -258,6 +258,7 @@ function revealHash() {
   const target = document.getElementById(location.hash.slice(1));
   if (!target) return;
   if (target.id === 'dev-notes') $('#dev-disclosure').open = true;
+  if (target instanceof HTMLDetailsElement) target.open = true;
   let ancestor = target;
   while (ancestor) {
     if (ancestor.tagName === 'DETAILS') ancestor.open = true;

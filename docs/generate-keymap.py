@@ -1,15 +1,22 @@
-"""Refresh the manual's local data: python docs/generate-keymap.py (stdlib only)."""
+"""Refresh the manual and Keymap Editor export (stdlib only)."""
 import json
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 source = (ROOT / "config/keymap.keymap").read_text(encoding="utf-8")
-source = re.sub(r"//[^\n]*", "", source)
+optional_inputs = re.compile(
+    r"^#if defined\(TORABO_TSUKI_LP_(?:KSCAN_4_DIRECTION_SWITCH|INPUT_HIRES_DIAL)\)\n"
+    r".*?^#endif\n",
+    re.M | re.S,
+)
+# The normal 42-key build leaves both optional-input flags undefined.
+standard_keymap = optional_inputs.sub("", source)
+if re.search(r"^\s*#\s*(?:if|ifdef|ifndef|elif|else|endif)\b", standard_keymap, re.M):
+    raise ValueError("Unresolved preprocessor branch in the Keymap Editor export")
+source = re.sub(r"//[^\n]*", "", standard_keymap)
 layers = []
 for name, body in re.findall(r"(L\d+_\w+)\s*\{\s*bindings\s*=\s*<(.*?)>;", source, re.S):
-    # Optional switch/dial bindings are outside the 42-position main matrix.
-    body = body.split("#if")[0]
     bindings = re.findall(r"&\w+(?:\s+[^&]+)?", body)
     bindings = [" ".join(binding.split()) for binding in bindings]
     if len(bindings) != 42:
@@ -34,4 +41,7 @@ output = "// Generated from config/keymap.keymap by generate-keymap.py.\nconst K
 output += json.dumps(data, ensure_ascii=False, indent=2) + ";\n"
 with (ROOT / "docs/keymap-data.js").open("w", encoding="utf-8", newline="\n") as stream:
     stream.write(output)
-print(f"Generated {len(layers)} layers and {len(combos)} combos.")
+export_header = "// Generated from config/keymap.keymap by generate-keymap.py for the standard 42-key layout.\n"
+with (ROOT / "docs/keymap-editor.keymap").open("w", encoding="utf-8", newline="\n") as stream:
+    stream.write(export_header + standard_keymap.rstrip() + "\n")
+print(f"Generated manual data and Keymap Editor export with {len(layers)} layers and {len(combos)} combos.")
