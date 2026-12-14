@@ -77,6 +77,7 @@ const comboInfo = {
   question_mark:['? を入力','symbol'],
   half_width_space:['半角スペース（Shift＋Space）','symbol'],
   win_ctrl_enter:['右Ctrl＋Enter','system'],
+  mac_cmd_enter:['Cmd＋Enter','system'],
   win_close:['ウィンドウを閉じる（Alt＋F4）','system'],mac_close:['アプリを終了（Cmd＋Q）','system'],
   bt_select_layer:['Bluetooth管理を開く／閉じる','system'],
   bt_clear:['現在のBT登録を削除','system'],bt_clear_all:['すべてのBT登録を削除','system'],mac_layout:['Mac配列へ切替','system'],win_layout:['Windows配列へ切替','system'],
@@ -91,7 +92,7 @@ const comboKeyNames = c => c.positions.map(p => describe(KEYMAP.layers[+(os==='m
 function comboHint(c) {
   if (c.name==='question_mark') return '基本配列のWindows／Macで使えます。Zと右小指の/（JISの「・」）を重ねて押します。文字として順に打つときは、いったんキーを離してください。';
   if (c.name==='half_width_space') return 'Spaceとトラックボール左隣のBspcを100ms以内に重ねると、短い同時押しでもShift＋Spaceを送ります。';
-  if (c.name==='win_ctrl_enter') return 'Windowsの基本配列で右親指のTabとEnterを100ms以内に重ねると、Tabの長押しを待たずに右Ctrl＋Enterを送ります。';
+  if (c.name==='win_ctrl_enter'||c.name==='mac_cmd_enter') return '基本配列で右親指のTabとEnterを100ms以内に重ねます。押す順序は自由で、直前の入力後も有効です。';
   if (c.name.endsWith('_close')) return 'Fキーの配列で入力を止め、A＋S＋Dをほぼ同時に押します。';
   if (c.name==='eisu') return '左手の薬指＋人差し指（S＋F）で英数へ。間のDは押しません。';
   if (c.name==='kana') return '右手の人差し指＋薬指（J＋L）でかなへ。間のKは押しません。基本配列ではJ＋K＋Lが中クリックです。';

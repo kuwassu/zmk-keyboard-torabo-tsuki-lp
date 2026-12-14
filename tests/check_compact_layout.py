@@ -37,7 +37,7 @@ for side, role, offset in [('left', 'peripheral', 0), ('right', 'central', 7)]:
     assert len(layers) == 12
     assert all(len(layer.props['bindings'].val) == 42 for layer in layers)
     combos = list(edt.get_node('/combos').children.values())
-    assert len(combos) == len(keymap['combos']) == 29
+    assert len(combos) == len(keymap['combos']) == 30
     for combo in combos:
         assert all(0 <= pos < 42 for pos in combo.props['key-positions'].val), combo.name
     question = edt.get_node('/combos/question_mark')
@@ -46,6 +46,7 @@ for side, role, offset in [('left', 'peripheral', 0), ('right', 'central', 7)]:
     for name, positions, active_layers, keycode in (
         ('half_width_space', [36, 39], [0, 1], 0x0207002C),  # Left Shift + Space
         ('win_ctrl_enter', [19, 38], [0], 0x10070028),  # Right Ctrl + Enter
+        ('mac_cmd_enter', [19, 38], [1], 0x08070028),  # Left GUI (Cmd) + Enter
     ):
         combo = edt.get_node(f'/combos/{name}')
         assert combo.props['key-positions'].val == positions, name
@@ -56,4 +57,4 @@ for side, role, offset in [('left', 'peripheral', 0), ('right', 'central', 7)]:
         assert 'kp' in binding.controller.labels, name
         assert list(binding.data.values()) == [keycode], name
     assert 'studio_unlock' in layers[2].props['bindings'].val[35].controller.labels
-    print(f'PASS: {side} compiled layout, matrix bounds, split offset, 12 layers, 29 combos and Studio unlock')
+    print(f'PASS: {side} compiled layout, matrix bounds, split offset, 12 layers, 30 combos and Studio unlock')

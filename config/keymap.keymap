@@ -102,6 +102,14 @@
             require-prior-idle-ms = <0>;
         };
 
+        mac_cmd_enter {
+            bindings = <&kp LG(ENTER)>;
+            key-positions = <19 38>;
+            layers = <1>;
+            timeout-ms = <100>;
+            require-prior-idle-ms = <0>;
+        };
+
         win_close {
             bindings = <&kp LA(F4)>;
             key-positions = <10 11 12>;

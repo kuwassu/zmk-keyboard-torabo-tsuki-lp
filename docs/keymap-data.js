@@ -633,6 +633,19 @@ const KEYMAP = {
       "require-prior-idle-ms": 0
     },
     {
+      "name": "mac_cmd_enter",
+      "binding": "&kp LG(ENTER)",
+      "positions": [
+        19,
+        38
+      ],
+      "layers": [
+        1
+      ],
+      "timeout-ms": 100,
+      "require-prior-idle-ms": 0
+    },
+    {
       "name": "win_close",
       "binding": "&kp LA(F4)",
       "positions": [
