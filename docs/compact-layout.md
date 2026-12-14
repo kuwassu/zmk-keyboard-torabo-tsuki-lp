@@ -36,7 +36,7 @@ FLASHとRAMはリンカーの `Memory region / Used Size`、UF2は生成ファ�
 
 ビルドは [ローカルビルド手順](local-build.md) の `-Pristine` を使います。測定時のイメージは `scripts/zmk-build-image.txt` の `zmkfirmware/zmk-build-arm@sha256:edb1c953438c6f720ddb79c3762f3972013b7fbbaf4fff3592fc869983e7afc5`。変更前後の `west-manifest-frozen.yml` が完全一致することも確認しました。依存先のブランチが進んだあとの再取得では、絶対容量が変わることがあります。
 
-測定ログと変更前のUF2・ELFは `.local-build/before/`、変更後は `.local-build/firmware/`、集計は `.local-build/size-comparison.json` に保存しています。このディレクトリはGit管理対象外です。
+42キー化の測定資料は `.local-build/archive/compact-layout-2026-11-24/` にまとめています。`before/` に変更前のログ・UF2・ELF、`after/` に変更後のELFなど、`size-comparison.json` に容量の集計があります。このディレクトリはGit管理対象外です。
 
 左右をビルドしたあと、PowerShellでは以下で生成されたDevicetreeを検証できます。
 

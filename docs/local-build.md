@@ -27,6 +27,8 @@ powershell -ExecutionPolicy Bypass -File .\scripts\build-local.ps1 -Update -Pris
 
 出力先は `.local-build/firmware/`。選択した構成の古いUF2はビルド開始前に除去し、成功したものだけを出力します。書き込みは自動では行いません。`west-manifest-frozen.yml` に取得した依存コミット、`build-image.txt` に使用したコンテナイメージを記録します。
 
+通常の書き込みには `firmware/` 直下の左右UF2を使います。リセット用の出力は `firmware/reset/`、過去の計測資料は `archive/` に置きます。[42キー化の計測資料](compact-layout.md#再現と検証)
+
 ## Bluetooth登録を残して更新する
 
 ブートローダーを起動 → 左右それぞれの通常UF2をコピー → 再起動 → 元の接続先スロットへ
