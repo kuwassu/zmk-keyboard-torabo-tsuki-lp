@@ -56,5 +56,13 @@ for side, role, offset in [('left', 'peripheral', 0), ('right', 'central', 7)]:
         binding, = combo.props['bindings'].val
         assert 'kp' in binding.controller.labels, name
         assert list(binding.data.values()) == [keycode], name
-    assert 'studio_unlock' in layers[2].props['bindings'].val[35].controller.labels
+    studio = layers[2].props['bindings'].val[35].controller
+    unlock, leave = studio.props['bindings'].val
+    assert 'studio_unlock' in unlock.controller.labels
+    assert 'tog' in leave.controller.labels and list(leave.data.values()) == [2]
+    for position, code in ((11, 0x0207002b), (12, 0x000700e2), (13, 0x0007002b)):
+        key = layers[7].props['bindings'].val[position]
+        assert 'kp' in key.controller.labels and list(key.data.values()) == [code]
+    finder = layers[9].props['bindings'].val[12]
+    assert 'kp' in finder.controller.labels and list(finder.data.values()) == [0x05070008]
     print(f'PASS: {side} compiled layout, matrix bounds, split offset, 12 layers, 30 combos and Studio unlock')

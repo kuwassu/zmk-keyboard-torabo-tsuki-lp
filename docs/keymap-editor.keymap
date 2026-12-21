@@ -272,47 +272,11 @@
     };
 
     macros {
-        // Hold right Ctrl as its own key so the following tap keeps it active.
-        // macOS maps Caps Lock to Globe for these shortcuts.
-        // Skip the final wait so the queue is ready for the next gesture.
-        mac_window_large: mac_window_large {
+        studio_exit: studio_exit {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&macro_press &kp RCTRL &kp CAPS>,
-                       <&macro_tap &kp F>,
-                       <&macro_release &kp CAPS>,
-                       <&macro_wait_time 0 &kp RCTRL>;
-            label = "MAC_WINDOW_LARGE";
-        };
-
-        mac_window_left: mac_window_left {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&macro_press &kp RCTRL &kp CAPS>,
-                       <&macro_tap &kp LEFT>,
-                       <&macro_release &kp CAPS>,
-                       <&macro_wait_time 0 &kp RCTRL>;
-            label = "MAC_WINDOW_LEFT";
-        };
-
-        mac_window_right: mac_window_right {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&macro_press &kp RCTRL &kp CAPS>,
-                       <&macro_tap &kp RIGHT>,
-                       <&macro_release &kp CAPS>,
-                       <&macro_wait_time 0 &kp RCTRL>;
-            label = "MAC_WINDOW_RIGHT";
-        };
-
-        mac_window_small: mac_window_small {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&macro_press &kp RCTRL &kp CAPS>,
-                       <&macro_tap &kp C>,
-                       <&macro_release &kp CAPS>,
-                       <&macro_wait_time 0 &kp RCTRL>;
-            label = "MAC_WINDOW_SMALL";
+            bindings = <&studio_unlock &tog 2>;
+            label = "STUDIO_EXIT";
         };
 
         win_bt0: win_bt0 {
@@ -395,7 +359,7 @@
 &none                      &none                      &none                      &none                      &none                          &win_bt0                   &mac_bt1                   &win_bt2                   &mac_bt3                   &win_bt4
 &bt BT_DISC 0              &bt BT_DISC 1              &bt BT_DISC 2              &bt BT_DISC 3              &bt BT_DISC 4                  &mac_bt5                   &win_bt6                   &none                      &none                      &tog 2
 &bt BT_DISC 5              &bt BT_DISC 6              &none                      &none                      &none                      &tog 2                         &none                      &none                      &none                      &none                      &none                      &none
-&none                      &none                      &none                      &studio_unlock             &none                      &none                          &none                      &none                                                                            &none                      &none
+&none                      &none                      &none                      &studio_exit               &none                      &none                          &none                      &none                                                                            &none                      &none
             >;
         };
 
@@ -439,7 +403,7 @@
         L7_mac_left_thumb2 {
             bindings = <
 &kp N1                     &kp N2                     &kp N3                     &kp N4                     &kp N5                         &kp N6                     &kp N7                     &kp N8                     &kp N9                     &kp N0
-&kp RC(LBKT)               &kp LSHIFT                 &kp LEFT_ALT               &kp TAB                    &trans                         &kp MINUS                  &kp N4                     &kp N5                     &kp N6                     &trans
+&kp RC(LBKT)               &kp LS(TAB)                &kp LEFT_ALT               &kp TAB                    &trans                         &kp MINUS                  &kp N4                     &kp N5                     &kp N6                     &trans
 &trans                     &kp RC(LEFT)               &kp RC(UP)                 &kp RC(RIGHT)              &trans                     &trans                         &kp PERIOD                 &kp LS(SEMICOLON)          &kp N1                     &kp N2                     &kp N3                     &kp SLASH
 &trans                     &trans                     &trans                     &trans                     &trans                     &trans                         &trans                     &trans                                                                           &kp N0                     &kp LS(APOS)
             >;
@@ -457,7 +421,7 @@
         L9_mac_left_thumb3 {
             bindings = <
 &kp F1                     &kp F2                     &kp F3                     &kp F4                     &kp F5                         &kp F6                     &kp F7                     &kp F8                     &kp F9                     &kp F10
-&kp F11                    &kp F12                    &trans                     &trans                     &trans                         &none                      &trans                     &trans                     &kp CAPS                   &kp LG(LS(N4))
+&kp F11                    &kp F12                    &kp LC(LA(E))              &trans                     &trans                         &none                      &trans                     &trans                     &kp CAPS                   &kp LG(LS(N4))
 &trans                     &trans                     &trans                     &trans                     &trans                     &trans                         &trans                     &trans                     &trans                     &trans                     &trans                     &trans
 &trans                     &trans                     &trans                     &trans                     &trans                     &trans                         &trans                     &trans                                                                           &trans                     &trans
             >;
@@ -535,22 +499,22 @@
 
     window_left {
         pattern = <GESTURE_LEFT>;
-        bindings = <&mac_window_left>;
+        bindings = <&kp LC(LA(LEFT))>;
     };
 
     window_right {
         pattern = <GESTURE_RIGHT>;
-        bindings = <&mac_window_right>;
+        bindings = <&kp LC(LA(RIGHT))>;
     };
 
     window_small {
         pattern = <GESTURE_DOWN>;
-        bindings = <&mac_window_small>;
+        bindings = <&kp LC(LA(DOWN))>;
     };
 
     window_large {
         pattern = <GESTURE_UP>;
-        bindings = <&mac_window_large>;
+        bindings = <&kp LC(LA(UP))>;
     };
 };
 

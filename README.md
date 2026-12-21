@@ -8,7 +8,7 @@
 
 ローカルビルドはDocker Desktopを起動し、`powershell -ExecutionPolicy Bypass -File .\scripts\build-local.ps1` を実行します。UF2は `.local-build/firmware/` に出力されます。[ローカルビルド手順](docs/local-build.md)に左右の個別ビルド・キャッシュ更新をまとめています。GitHub Actionsは手動実行のみです。
 
-[DYA Studio対応](docs/dya-studio.md)：ZMK v0.3ベースで、配列・Bluetooth接続先・左右のアイドル／スリープ時間・右ボールと左パッドの調整に対応します。右側をUSB接続し、接続管理 `J＋K＋L＋Enter` → 左親指Shift位置でStudioを解除してから接続します。左右とも対応版を書き込んでください。
+[DYA Studio対応](docs/dya-studio.md)：ZMK v0.3ベースで、配列・Bluetooth接続先・左右のアイドル／スリープ時間・右ボールと左パッドの調整に対応します。右側をUSB接続し、接続管理 `J＋K＋L＋Enter` → 左親指Shift位置でStudioを解除すると元の配列に戻ります。その後、接続します。左右とも対応版を書き込んでください。
 
 キーバインド・レイヤー・同時押しコンボの図解は [torabotsuki-xs 操作ガイド](docs/torabotsuki-xs.html) をブラウザーで開いて確認できます。デスクトップは配列図と同時押しコンボを左右に隣接させ、配列図の直下に右ボールのジェスチャーを表示します。タブレット以下は配列図→コンボ→ジェスチャーの順です。ページは操作早見、ポインティング操作、Bluetooth接続・切替、OS初期設定、詳細仕様・開発者メモの順です。判定時間・設定ファイル・書き込み後の検証は末尾の開発者メモに集約しています。OS・コンボ対象はセグメントで切り替え、コンボはホバー・フォーカス・選択で配列図と連動します。ライト／ダーク表示と印刷／PDFに対応し、初期設定への入口を上部に、開発者メモを末尾の折りたたみに配置しています。構成の根拠と確認項目は [docsのデザイン方針](docs/design-notes.md) にまとめています。
 
@@ -42,11 +42,13 @@ Bluetoothの切断・登録削除もL2に集約しました。A / S / D / F / G 
 
 Macの入力ソース切替の代替案：ZMKの `&kp RC(SPACE)` で右Ctrl＋Spaceを送れます。macOS標準の「前の入力ソースを選択」を有効にし、日本語とABCの2入力ソースで使う方法ですが、選択表示や待ちが生じ、Windowsの半角／全角と同じ即時トグルにはなりません（[Appleの仕様](https://support.apple.com/ja-jp/guide/mac-help/mchlp1406/mac)）。Space右隣の長押しL9を残す場合は `&lt 9 RC(SPACE)` が置換候補です。現在の割り当ては `&lt 9 LCTRL` のままで、このdocs修正では変更していません。3ソース以上の中から日英だけを選ぶ保証や、Macの入力モードをZMKで取得して判定する仕組みではありません。
 
+Macの数字層（Space長押し）では、D（Option）を押したままF（Tab）で次のウィンドウ、S（Shift＋Tab）で前のウィンドウへ移動します。Dを離すと確定します。
+
 Macで設定すること一覧
-- キーボード > キーボードショットカット > 装飾キー > Caps Lock → Globe（ウィンドウ配置用。Capsの入力切替と競合する場合は単独押しと組み合わせを区別してください）
+- Mac Trioのアクセシビリティを許可し、「ウィンドウ配置」をオンにする。
 - ズーム機能 > スクロールジェスチャと装飾キーを使って拡大縮小
 
-Macのウィンドウ配置は、Spaceの右隣を長押しして右ボールを動かします。マクロは右CtrlとCaps Lockを個別に押し、左右矢印／F／Cを送る間も両方を保持します。左右がHome／Endの動作になる場合は、修正版の右側ファームウェアとMac側のCaps Lock → Globe設定を確認してください。[操作ガイド](docs/torabotsuki-xs.html#reference)。
+MacではSpace右隣を長押し → 右ボールでCtrl＋Option＋矢印を送ります。通常は左右で半分、上で最大化、下で中央配置。長押し中にDでFinderのホームを開きます（Ctrl＋Option＋E）。[操作ガイド](docs/torabotsuki-xs.html#reference)。
 
 Fレイヤー（L8 / L9）の閉じる操作は `A + S + D` の3キー同時押しです（直前150ms入力なし・50ms以内）。WinはAlt＋F4、MacはCmd＋Qを送信します。旧H位置の単独操作は無効にしました。
 

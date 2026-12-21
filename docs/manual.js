@@ -12,7 +12,7 @@ const names = ['基本配列','接続先','タブ切替','記号・矢印','数�
 const triggers = ['通常入力','J＋K＋L＋Enter','親指Shift 保持','Bspc 長押し','Space 長押し','Space右隣 長押し','Enter 長押し'];
 const descriptions = [
   '短押しで文字を入力。長押しの動作はキー下段に表示。',
-  'Y / U / I / O / P / H / Jで接続先0〜6を選択。左親指Shift位置でStudio解除。EnterかEscで戻る。',
+  'Y / U / I / O / P / H / Jで接続先0〜6を選択。左親指Shift位置でStudio解除と同時に元の配列へ。EnterかEscでキャンセル。',
   'キーは基本配列を引継ぎ。左親指Shiftを離すと解除。',
   '矢印・記号・編集。ZはUndo／Shift、/は右Shift。RはWin：F2、Mac：Enter。',
   '上段：1〜0。右手：テンキー。Spaceを離すと基本配列へ。',
@@ -30,6 +30,7 @@ function keyName(code) {
     if (wrapped[1] === 'LS' && shifted[wrapped[2]]) return shifted[wrapped[2]];
     return ({LS:'Shift',LC:'Ctrl',RC:'右Ctrl',LG:os === 'mac'?'Cmd':'Win',LA:'Alt'}[wrapped[1]]) + '+' + keyName(wrapped[2]);
   }
+  if (os === 'mac' && ['LEFT_ALT','LALT'].includes(code)) return 'Option';
   const name = aliases[code] || code;
   return os === 'mac' && (code === 'LGUI' || code === 'LEFT_GUI') ? 'Cmd' : name;
 }
@@ -37,7 +38,8 @@ function describe(binding) {
   const [behavior,...args] = binding.split(' ');
   if (behavior === '&scroll_mode') return {label:['自由 ↕↔','縦のみ ↕','横のみ ↔'][+args[0]],sub:'1回押して選択',kind:'layer'};
   if (behavior === '&none') return {label:'—',sub:'',kind:'inactive'};
-  if (behavior === '&studio_unlock') return {label:'Studio解除',sub:'DYA / ZMK',kind:'layer'};
+  if (behavior === '&studio_exit') return {label:'Studio解除',sub:'元の配列へ',kind:'layer'};
+  if (binding === '&kp LC(LA(E))') return {label:'Finder',sub:'⌃⌥E ホーム',kind:''};
   if (behavior === '&kp') return {label:keyName(args[0]),sub:'',kind:''};
   if (behavior === '&thumb_shift') return {label:'Shift',sub:'保持＋ボール タブ',kind:'layer'};
   if (behavior === '&mt' || behavior === '&z_mt' || behavior === '&slash_mt') return {label:keyName(args[1]),sub:'長押し '+keyName(args[0]),kind:'mod'};
@@ -173,10 +175,10 @@ function renderPointer() {
   const card = (title, layer, trigger, content) => `<article class="gesture-card ${layerId()===layer?'is-current':''}" data-gesture-layer="${layer}"><div class="gesture-card-heading"><h4>${title}</h4><span class="pill">L${layer}</span></div>${trigger}${content}</article>`;
   const windowKeys = os === 'win'
     ? [['←','左へ配置','Win＋←'],['→','右へ配置','Win＋→'],['↑','最大化','Win＋↑'],['↓','最小化など','Win＋↓']]
-    : [['←','左へ配置','右Ctrl＋Caps＋←'],['→','右へ配置','右Ctrl＋Caps＋→'],['↑','画面を埋める','右Ctrl＋Caps＋F'],['↓','中央へ配置','右Ctrl＋Caps＋C']];
+    : [['←','左へ配置','Ctrl＋Option＋←'],['→','右へ配置','Ctrl＋Option＋→'],['↑','通常→最大化','Ctrl＋Option＋↑'],['↓','通常→中央','Ctrl＋Option＋↓']];
   $('#layer-pointer').innerHTML =
     card('タブ切替',3,hold('左親指Shift','押したまま'),directions([['←','前のタブ',ctrl+'＋Shift＋Tab'],['→','次のタブ',ctrl+'＋Tab']])+'<p class="card-note">上下は未割当</p>')
-    + card('ウィンドウ配置',windowLayer,hold('Spaceの右隣','長押し'),directions(windowKeys)+(os==='mac'?'<a class="card-note" href="#reference">Caps → Globeの設定が必要</a>':''))
+    + card('ウィンドウ配置',windowLayer,hold('Spaceの右隣','長押し'),directions(windowKeys)+(os==='mac'?'<a class="card-note" href="#reference">Mac Trioで配置。左右半分 → 上下で四隅へ</a>':''))
     + card('スクロール',scrollLayer,hold('Enter','長押し'),directions([['↕↔','H：縦横自由',''],['↕','J：縦のみ',''],['↔','K：横のみ','']])+'<p class="card-note">H／J／Kは1回押して選択</p>');
 }
 
@@ -186,7 +188,7 @@ function render() {
   $('#layer-buttons').innerHTML = names.map((n,g)=>`<button type="button" data-group="${g}" aria-pressed="${group===g}"${layerEnabled(layerId(g))?'':' disabled'}><span><b>L${layerId(g)}</b> ${n}</span><small>${triggers[g]}</small></button>`).join('');
   if (focusedGroup) $(`[data-group="${focusedGroup}"]`).focus({preventScroll:true});
   const id = layerId();
-  $('#layer-description').innerHTML = `<div class="layer-intro"><h3>${names[group]}</h3><span class="pill">L${id} · ${KEYMAP.layers[id].os==='both'?'OS共通':os==='win'?'Windows':'Mac'}</span></div>${group?`<p>${descriptions[group]}</p>`:''}`;
+  $('#layer-description').innerHTML = `<div class="layer-intro"><h3>${names[group]}</h3><span class="pill">L${id} · ${KEYMAP.layers[id].os==='both'?'OS共通':os==='win'?'Windows':'Mac'}</span></div>${group?`<p>${descriptions[group]}${id===7?' D（Option）保持 → Fで次へ、Sで前へ（Shift＋Tab）。':''}</p>`:''}`;
   renderNearby();
   renderPointer();
   animateWorkspace();
