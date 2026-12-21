@@ -87,7 +87,15 @@
         half_width_space {
             bindings = <&kp LS(SPACE)>;
             key-positions = <36 39>;
-            layers = <0 1>;
+            layers = <0>;
+            timeout-ms = <100>;
+            require-prior-idle-ms = <0>;
+        };
+
+        mac_half_width_space {
+            bindings = <&kp F14>;
+            key-positions = <36 39>;
+            layers = <1>;
             timeout-ms = <100>;
             require-prior-idle-ms = <0>;
         };
@@ -387,7 +395,7 @@
 &kp LS(N1)                 &kp LG(W)                  &kp F7                     &kp ENTER                  &kp LS(EQUAL)                  &kp LG(LS(Z))              &kp LS(INT1)               &kp UP                     &kp MINUS                  &kp LS(N5)
 &kp LS(N6)                 &kp LS(N7)                 &kp LS(N2)                 &kp BSPC                   &kp LBKT                       &kp EQUAL                  &kp LEFT                   &kp DOWN                   &kp RIGHT                  &kp F10
 &mt LEFT_SHIFT LG(Z)       &kp LG(X)                  &kp LG(C)                  &kp LG(V)                  &kp INT3                   &kp RIGHT_BRACKET              &kp BSLH                   &kp LS(N3)                 &kp LS(N4)                 &kp SEMI                   &kp APOS                   &kp RIGHT_SHIFT
-&trans                     &trans                     &trans                     &trans                     &kp LS(SPACE)              &trans                         &trans                     &trans                                                                           &trans                     &trans
+&trans                     &trans                     &trans                     &trans                     &kp F14                    &trans                         &trans                     &trans                                                                           &trans                     &trans
             >;
         };
 

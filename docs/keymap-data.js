@@ -285,7 +285,7 @@ const KEYMAP = {
         "&trans",
         "&trans",
         "&trans",
-        "&kp LS(SPACE)",
+        "&kp F14",
         "&trans",
         "&trans",
         "&trans",
@@ -613,7 +613,19 @@ const KEYMAP = {
         39
       ],
       "layers": [
-        0,
+        0
+      ],
+      "timeout-ms": 100,
+      "require-prior-idle-ms": 0
+    },
+    {
+      "name": "mac_half_width_space",
+      "binding": "&kp F14",
+      "positions": [
+        36,
+        39
+      ],
+      "layers": [
         1
       ],
       "timeout-ms": 100,

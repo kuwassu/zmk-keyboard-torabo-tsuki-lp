@@ -43,6 +43,7 @@ function describe(binding) {
   if (behavior === '&kp') return {label:keyName(args[0]),sub:'',kind:''};
   if (behavior === '&thumb_shift') return {label:'Shift',sub:'保持＋ボール タブ',kind:'layer'};
   if (behavior === '&mt' || behavior === '&z_mt' || behavior === '&slash_mt') return {label:keyName(args[1]),sub:'長押し '+keyName(args[0]),kind:'mod'};
+  if (binding === '&kp F14') return {label:'半角空白',sub:'F14 / Mac Trio',kind:''};
   if (binding === '&lt 9 F13') return {label:'英数⇄かな',sub:'F13 / 長押し L9',kind:'layer'};
   if (behavior === '&lt' || behavior === '&space_lt') return {label:keyName(args[1]),sub:'長押し L'+args[0],kind:'layer'};
   if (behavior === '&mo') return {label:'L'+args[0],sub:'押している間',kind:'layer'};
@@ -78,6 +79,7 @@ function board(id, selected = [], mini = false) {
 }
 const comboInfo = {
   question_mark:['? を入力','symbol'],
+  mac_half_width_space:['半角スペース（F14）','symbol'],
   half_width_space:['半角スペース（Shift＋Space）','symbol'],
   win_ctrl_enter:['右Ctrl＋Enter','system'],
   mac_cmd_enter:['Cmd＋Enter','system'],
@@ -94,6 +96,7 @@ const osCombos = () => KEYMAP.combos.filter(c => c.layers.some(layerVisible));
 const comboKeyNames = c => c.positions.map(p => describe(KEYMAP.layers[+(os==='mac')].bindings[p]).label);
 function comboHint(c) {
   if (c.name==='question_mark') return '基本配列のWindows／Macで使えます。Zと右小指の/（JISの「・」）を重ねて押します。文字として順に打つときは、いったんキーを離してください。';
+  if (c.name==='mac_half_width_space') return 'Spaceと右親指のBspcを100ms以内に重ねる → F14 → Mac Trioで半角スペース。';
   if (c.name==='half_width_space') return 'Spaceとトラックボール左隣のBspcを100ms以内に重ねると、短い同時押しでもShift＋Spaceを送ります。';
   if (c.name==='win_ctrl_enter'||c.name==='mac_cmd_enter') return '基本配列で右親指のTabとEnterを100ms以内に重ねます。押す順序は自由で、直前の入力後も有効です。';
   if (c.name.endsWith('_close')) return 'Fキーの配列で入力を止め、A＋S＋Dをほぼ同時に押します。';

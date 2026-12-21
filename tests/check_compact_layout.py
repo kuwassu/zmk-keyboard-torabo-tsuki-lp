@@ -37,14 +37,15 @@ for side, role, offset in [('left', 'peripheral', 0), ('right', 'central', 7)]:
     assert len(layers) == 12
     assert all(len(layer.props['bindings'].val) == 42 for layer in layers)
     combos = list(edt.get_node('/combos').children.values())
-    assert len(combos) == len(keymap['combos']) == 30
+    assert len(combos) == len(keymap['combos']) == 31
     for combo in combos:
         assert all(0 <= pos < 42 for pos in combo.props['key-positions'].val), combo.name
     question = edt.get_node('/combos/question_mark')
     assert [coords[p] for p in question.props['key-positions'].val] == [(3, 1), (3, 8)]
     assert question.props['layers'].val == [0, 1]
     for name, positions, active_layers, keycode in (
-        ('half_width_space', [36, 39], [0, 1], 0x0207002C),  # Left Shift + Space
+        ('mac_half_width_space', [36, 39], [1], 0x00070069),
+        ('half_width_space', [36, 39], [0], 0x0207002C),  # Left Shift + Space
         ('win_ctrl_enter', [19, 38], [0], 0x10070028),  # Right Ctrl + Enter
         ('mac_cmd_enter', [19, 38], [1], 0x08070028),  # Left GUI (Cmd) + Enter
     ):
@@ -63,8 +64,11 @@ for side, role, offset in [('left', 'peripheral', 0), ('right', 'central', 7)]:
     for position, code in ((11, 0x0207002b), (12, 0x000700e2), (13, 0x0007002b)):
         key = layers[7].props['bindings'].val[position]
         assert 'kp' in key.controller.labels and list(key.data.values()) == [code]
+    for layer, code in ((4, 0x0207002C), (5, 0x00070069)):
+        space = layers[layer].props['bindings'].val[36]
+        assert 'kp' in space.controller.labels and list(space.data.values()) == [code]
     toggle = layers[1].props['bindings'].val[37]
     assert 'lt' in toggle.controller.labels and list(toggle.data.values()) == [9, 0x00070068]
     finder = layers[9].props['bindings'].val[12]
     assert 'kp' in finder.controller.labels and list(finder.data.values()) == [0x14070008]
-    print(f'PASS: {side} compiled layout, matrix bounds, split offset, 12 layers, 30 combos and Studio unlock')
+    print(f'PASS: {side} compiled layout, matrix bounds, split offset, 12 layers, 31 combos and Studio unlock')
