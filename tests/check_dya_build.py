@@ -27,8 +27,8 @@ mac_gestures = edt.get_node('/zip_mac_mouse_gesture')
 for direction, usage in (('left', 0x50), ('right', 0x4f), ('large', 0x52), ('small', 0x51)):
     binding, = mac_gestures.children[f'window_{direction}'].props['bindings'].val
     assert 'kp' in binding.controller.labels
-    assert list(binding.data.values()) == [0x05070000 | usage], direction
-print('PASS: Mac Trio window gestures send Ctrl + Option + arrows')
+    assert list(binding.data.values()) == [0x14070000 | usage], direction
+print('PASS: Mac Trio window gestures send right Ctrl + Option + arrows')
 for name,divisor in (('win-scroller',2),('mac-scroller',12)):
     entries=chain(ball.children[name])
     assert entries[-2][0].endswith('/scroll_runtime_input_processor')

@@ -39,10 +39,11 @@ function describe(binding) {
   if (behavior === '&scroll_mode') return {label:['自由 ↕↔','縦のみ ↕','横のみ ↔'][+args[0]],sub:'1回押して選択',kind:'layer'};
   if (behavior === '&none') return {label:'—',sub:'',kind:'inactive'};
   if (behavior === '&studio_exit') return {label:'Studio解除',sub:'元の配列へ',kind:'layer'};
-  if (binding === '&kp LC(LA(E))') return {label:'Finder',sub:'⌃⌥E ホーム',kind:''};
+  if (binding === '&kp RC(LA(E))') return {label:'Finder',sub:'⌃⌥E ホーム',kind:''};
   if (behavior === '&kp') return {label:keyName(args[0]),sub:'',kind:''};
   if (behavior === '&thumb_shift') return {label:'Shift',sub:'保持＋ボール タブ',kind:'layer'};
   if (behavior === '&mt' || behavior === '&z_mt' || behavior === '&slash_mt') return {label:keyName(args[1]),sub:'長押し '+keyName(args[0]),kind:'mod'};
+  if (binding === '&lt 9 F13') return {label:'英数⇄かな',sub:'F13 / 長押し L9',kind:'layer'};
   if (behavior === '&lt' || behavior === '&space_lt') return {label:keyName(args[1]),sub:'長押し L'+args[0],kind:'layer'};
   if (behavior === '&mo') return {label:'L'+args[0],sub:'押している間',kind:'layer'};
   if (behavior === '&tog') return {label:'キャンセル',sub:'元の配列へ',kind:'layer'};
@@ -175,7 +176,7 @@ function renderPointer() {
   const card = (title, layer, trigger, content) => `<article class="gesture-card ${layerId()===layer?'is-current':''}" data-gesture-layer="${layer}"><div class="gesture-card-heading"><h4>${title}</h4><span class="pill">L${layer}</span></div>${trigger}${content}</article>`;
   const windowKeys = os === 'win'
     ? [['←','左へ配置','Win＋←'],['→','右へ配置','Win＋→'],['↑','最大化','Win＋↑'],['↓','最小化など','Win＋↓']]
-    : [['←','左へ配置','Ctrl＋Option＋←'],['→','右へ配置','Ctrl＋Option＋→'],['↑','通常→最大化','Ctrl＋Option＋↑'],['↓','通常→中央','Ctrl＋Option＋↓']];
+    : [['←','左へ配置','右Ctrl＋Option＋←'],['→','右へ配置','右Ctrl＋Option＋→'],['↑','通常→最大化','右Ctrl＋Option＋↑'],['↓','通常→中央','右Ctrl＋Option＋↓']];
   $('#layer-pointer').innerHTML =
     card('タブ切替',3,hold('左親指Shift','押したまま'),directions([['←','前のタブ',ctrl+'＋Shift＋Tab'],['→','次のタブ',ctrl+'＋Tab']])+'<p class="card-note">上下は未割当</p>')
     + card('ウィンドウ配置',windowLayer,hold('Spaceの右隣','長押し'),directions(windowKeys)+(os==='mac'?'<a class="card-note" href="#reference">Mac Trioで配置。左右半分 → 上下で四隅へ</a>':''))

@@ -355,7 +355,7 @@
 &kp Q                      &kp W                      &kp E                      &kp R                      &kp T                          &kp Y                      &kp U                      &kp I                      &kp O                      &kp P
 &kp A                      &kp S                      &kp D                      &kp F                      &kp G                          &kp H                      &kp J                      &kp K                      &kp L                      &lt 11 ENTER
 &z_mt LEFT_SHIFT Z         &kp X                      &kp C                      &kp V                      &kp B                      &kp ESC                        &kp LG(BSPC)               &kp N                      &kp M                      &kp COMMA                  &kp DOT                    &slash_mt RIGHT_SHIFT FSLH
-&kp LGUI                   &kp LALT                   &kp RIGHT_CONTROL          &thumb_shift               &space_lt 7 SPACE          &lt 9 LCTRL                    &mt LEFT_GUI TAB           &lt 5 BSPC                                                                       &kp LG(LEFT)               &kp LG(RIGHT)
+&kp LGUI                   &kp LALT                   &kp RIGHT_CONTROL          &thumb_shift               &space_lt 7 SPACE          &lt 9 F13                      &mt LEFT_GUI TAB           &lt 5 BSPC                                                                       &kp LG(LEFT)               &kp LG(RIGHT)
 #if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
 &msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
 #elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
@@ -468,7 +468,7 @@
         L9_mac_left_thumb3 {
             bindings = <
 &kp F1                     &kp F2                     &kp F3                     &kp F4                     &kp F5                         &kp F6                     &kp F7                     &kp F8                     &kp F9                     &kp F10
-&kp F11                    &kp F12                    &kp LC(LA(E))              &trans                     &trans                         &none                      &trans                     &trans                     &kp CAPS                   &kp LG(LS(N4))
+&kp F11                    &kp F12                    &kp RC(LA(E))              &trans                     &trans                         &none                      &trans                     &trans                     &kp CAPS                   &kp LG(LS(N4))
 &trans                     &trans                     &trans                     &trans                     &trans                     &trans                         &trans                     &trans                     &trans                     &trans                     &trans                     &trans
 &trans                     &trans                     &trans                     &trans                     &trans                     &trans                         &trans                     &trans                                                                           &trans                     &trans
 #if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
@@ -561,22 +561,22 @@
 
     window_left {
         pattern = <GESTURE_LEFT>;
-        bindings = <&kp LC(LA(LEFT))>;
+        bindings = <&kp RC(LA(LEFT))>;
     };
 
     window_right {
         pattern = <GESTURE_RIGHT>;
-        bindings = <&kp LC(LA(RIGHT))>;
+        bindings = <&kp RC(LA(RIGHT))>;
     };
 
     window_small {
         pattern = <GESTURE_DOWN>;
-        bindings = <&kp LC(LA(DOWN))>;
+        bindings = <&kp RC(LA(DOWN))>;
     };
 
     window_large {
         pattern = <GESTURE_UP>;
-        bindings = <&kp LC(LA(UP))>;
+        bindings = <&kp RC(LA(UP))>;
     };
 };
 

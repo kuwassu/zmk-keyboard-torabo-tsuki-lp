@@ -40,7 +40,7 @@ Bluetoothの切断・登録削除もL2に集約しました。A / S / D / F / G 
 
 低速マウスは廃止しました。空きだったL3はタブ切替ジェスチャー用に使います。左親指左側（旧Bspc）は押した瞬間から離すまで通常の左Shiftとして働きます。1回押しのワンショットShiftと2回押しのCaps Lockは廃止しました。押したまま文字キーでShift入力、右ボールを左右へ動かすとタブ切替です。ジェスチャーも押下時に有効になり、200msの待ちはありません。タブ切替の送信中だけ保持中のShiftをマスクし、右方向が前のタブに反転するのを防ぎます。基本配列のZはtap-preferred・200ms、右小指の/（JISの「・」）はtap-preferred・150ms判定です。それぞれ判定時間未満で離すと文字、Zは200ms長押しで左Shift、/は150ms長押しで右Shiftになります。直前入力・再タップによる文字優先条件は設けません。「？」はZ＋/（JISの「・」）を100ms以内に重ねて押す専用コンボでも入力できます。記号レイヤー（L4 / L5）のZ位置は短押しでUndo・長押しで左Shift、/位置は右Shiftです。親指の通常Shift・保持中のタブ切替は透過キーで引き継ぎます。Macの記号レイヤーではR位置がEnterです（WindowsはF2）。Backspaceは右下段に残しています。
 
-Macの入力ソース切替の代替案：ZMKの `&kp RC(SPACE)` で右Ctrl＋Spaceを送れます。macOS標準の「前の入力ソースを選択」を有効にし、日本語とABCの2入力ソースで使う方法ですが、選択表示や待ちが生じ、Windowsの半角／全角と同じ即時トグルにはなりません（[Appleの仕様](https://support.apple.com/ja-jp/guide/mac-help/mchlp1406/mac)）。Space右隣の長押しL9を残す場合は `&lt 9 RC(SPACE)` が置換候補です。現在の割り当ては `&lt 9 LCTRL` のままで、このdocs修正では変更していません。3ソース以上の中から日英だけを選ぶ保証や、Macの入力モードをZMKで取得して判定する仕組みではありません。
+MacのSpace右隣は短押しでF13（ABC ⇄ ひらがな）、長押しでL9。Mac Trioの「英数・かな切り替え」をオンにしてください。左Ctrlを別のキーボードで日英切替に使えるよう、Mac配列のCtrl操作には右Ctrlを使います。
 
 Macの数字層（Space長押し）では、D（Option）を押したままF（Tab）で次のウィンドウ、S（Shift＋Tab）で前のウィンドウへ移動します。Dを離すと確定します。
 
@@ -48,7 +48,7 @@ Macで設定すること一覧
 - Mac Trioのアクセシビリティを許可し、「ウィンドウ配置」をオンにする。
 - ズーム機能 > スクロールジェスチャと装飾キーを使って拡大縮小
 
-MacではSpace右隣を長押し → 右ボールでCtrl＋Option＋矢印を送ります。通常は左右で半分、上で最大化、下で中央配置。長押し中にDでFinderのホームを開きます（Ctrl＋Option＋E）。[操作ガイド](docs/torabotsuki-xs.html#reference)。
+MacではSpace右隣を長押し → 右ボールで右Ctrl＋Option＋矢印を送ります。通常は左右で半分、上で最大化、下で中央配置。長押し中にDでFinderのホームを開きます（右Ctrl＋Option＋E）。[操作ガイド](docs/torabotsuki-xs.html#reference)。
 
 Fレイヤー（L8 / L9）の閉じる操作は `A + S + D` の3キー同時押しです（直前150ms入力なし・50ms以内）。WinはAlt＋F4、MacはCmd＋Qを送信します。旧H位置の単独操作は無効にしました。
 

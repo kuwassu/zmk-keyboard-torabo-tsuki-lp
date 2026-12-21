@@ -132,7 +132,7 @@
       <article class="card"><h3>Windows</h3><ol><li>OSのキーボード配列を<strong>日本語（106/109）</strong>にする。</li><li>キーボードで <kbd>Q＋W</kbd> を押し、Windows配列にする。</li><li>配置ジェスチャーを使う場合は「設定 → システム → マルチタスク」の<strong>ウィンドウのスナップ</strong>を有効にする。</li></ol></article>
       <article class="card"><h3>Mac</h3><ol><li>OSのキーボードの種類を<strong>JIS（日本語）</strong>にし、キーボードで <kbd>Q＋W＋E</kbd> を押す。</li><li>Mac Trioのアクセシビリティを許可し、「ウィンドウ配置」をオンにする。</li></ol><p class="muted">配置にCaps → Globeの設定は不要です。</p></article>
     </div>
-    <details class="setup-notes"><summary>日英切替の補足と代替案</summary><p>現在の配列では、S＋Fで英数、J＋Lでかなへ直接切り替えます。MacのSpace右隣は、短押しで左Ctrl、長押しでFキーの配列です。</p><p>追加ソフトを使わない代替案として、ZMKから右Ctrl＋Spaceを送る <code>&amp;lt 9 RC(SPACE)</code> があります。ただしmacOSの入力ソース切替を呼ぶ方法で、選択表示や待ちが生じます。Windowsの半角／全角と同じ即時トグルの代替にはなりません。現在のキーマップには適用していません。</p><p>親指ShiftからCapsは送信しません。</p></details>
+    <details class="setup-notes"><summary>Macの日英切替と確認手順</summary><p>Space右隣を短押し → F13 → ABC ⇄ ひらがな。Mac Trioの「英数・かな切り替え」をオンにし、2回押して元の入力に戻ることを確認します。S＋Fで英数、J＋Lでかなへ直接切り替えられます。</p><p>Space右隣を長押し → L9。Finder起動や配置で入力ソースが変わらないことを確認します。別のキーボードの左Ctrlを日英切替に使えるよう、Mac配列では右Ctrlを送ります。</p></details>
     <details class="setup-notes"><summary>画面ズームを使う場合</summary><p>Macの「システム設定 → アクセシビリティ → ズーム機能」で「スクロールジェスチャと修飾キーを使って拡大縮小」を有効にし、使用する修飾キーを選びます。</p></details>
     <details class="setup-notes"><summary>Macでウィンドウが動かないとき</summary><p><kbd>Q＋W＋E</kbd> → <strong>Spaceの右隣を長押し</strong> → 右ボールを動かします。ポインターが動き続ける場合はF配列（L9）に入れているか確認します。Mac Trioで「ショートカットを再登録」を確認し、フルスクリーンを解除してFinderで試してください。</p></details>
   </section>
@@ -150,7 +150,7 @@
     <details class="technical-notes"><summary>ジェスチャー・スクロールの仕様と確認項目</summary>
       <p>タブ切替はL3、ウィンドウ配置はL8／L9、スクロールはL10／L11。数字・記号配列でも親指Shift保持でタブ切替を使えます。F・Enterの操作は親指Shiftより優先。タブ切替の上下は未割当で、解除時に途中の動きをリセットします。</p>
       <p>ジェスチャーは <code>stroke-size=100</code>、<code>gesture-cooldown-ms=100</code>、eager mode。右ボールの処理は <code>boards/shields/torabo_tsuki_lp/torabo_tsuki_lp_right.overlay</code>、送信キーは <code>config/keymap.keymap</code> を参照します。</p>
-      <p>Mac Trioでの確認手順　Space右隣を長押し → DでFinderのホーム（Ctrl＋Option＋E）。右ボール → 右半分 → ↓ で右下。最大化から ↓ で復元します。</p>
+      <p>Mac Trioでの確認手順　Space右隣を長押し → DでFinderのホーム（右Ctrl＋Option＋E）。右ボール → 右半分 → ↓ で右下。最大化から ↓ で復元します。</p>
       <p>通常サイズから各方向を試し、L9を離すとポインターと通常入力が戻ることを確認します。</p>
       <p>タブ切替ビヘイビアの引数は <code>two_param.yaml</code> から継承する <code>param1</code>（Windows）と <code>param2</code>（Mac）です。<code>binding-cells</code> の名前を上書きするとZephyrのdevicetree生成で失敗します。</p>
       <p>H／J／Kの軸選択はEnterを離すまで保持し、次回は自由に戻ります。U／Oは明るさ−／＋、M／,／.は音量−／ミュート／＋、Tab位置は再生・停止です。</p>
