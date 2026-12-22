@@ -79,6 +79,8 @@ function board(id, selected = [], mini = false) {
 }
 const comboInfo = {
   question_mark:['? を入力','symbol'],
+  number_tab_previous_win:['前のタブ（Ctrl＋Shift＋Tab）','system'],number_tab_next_win:['次のタブ（Ctrl＋Tab）','system'],
+  number_tab_previous_mac:['前のタブ（右Ctrl＋Shift＋Tab）','system'],number_tab_next_mac:['次のタブ（右Ctrl＋Tab）','system'],
   mac_half_width_space:['半角スペース（F14）','symbol'],
   half_width_space:['半角スペース（Shift＋Space）','symbol'],
   win_ctrl_enter:['右Ctrl＋Enter','system'],

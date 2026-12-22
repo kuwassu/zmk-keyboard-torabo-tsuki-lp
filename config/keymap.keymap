@@ -102,6 +102,38 @@
             require-prior-idle-ms = <0>;
         };
 
+        number_tab_previous_win {
+            bindings = <&kp LC(LS(TAB))>;
+            key-positions = <11 12>;
+            layers = <6>;
+            timeout-ms = <45>;
+            require-prior-idle-ms = <150>;
+        };
+
+        number_tab_next_win {
+            bindings = <&kp LC(TAB)>;
+            key-positions = <12 13>;
+            layers = <6>;
+            timeout-ms = <45>;
+            require-prior-idle-ms = <150>;
+        };
+
+        number_tab_previous_mac {
+            bindings = <&kp RC(LS(TAB))>;
+            key-positions = <11 12>;
+            layers = <7>;
+            timeout-ms = <45>;
+            require-prior-idle-ms = <150>;
+        };
+
+        number_tab_next_mac {
+            bindings = <&kp RC(TAB)>;
+            key-positions = <12 13>;
+            layers = <7>;
+            timeout-ms = <45>;
+            require-prior-idle-ms = <150>;
+        };
+
         win_ctrl_enter {
             bindings = <&kp RC(ENTER)>;
             key-positions = <19 38>;

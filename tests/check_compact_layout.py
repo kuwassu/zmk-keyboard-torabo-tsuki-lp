@@ -37,7 +37,7 @@ for side, role, offset in [('left', 'peripheral', 0), ('right', 'central', 7)]:
     assert len(layers) == 12
     assert all(len(layer.props['bindings'].val) == 42 for layer in layers)
     combos = list(edt.get_node('/combos').children.values())
-    assert len(combos) == len(keymap['combos']) == 31
+    assert len(combos) == len(keymap['combos']) == 35
     for combo in combos:
         assert all(0 <= pos < 42 for pos in combo.props['key-positions'].val), combo.name
     question = edt.get_node('/combos/question_mark')

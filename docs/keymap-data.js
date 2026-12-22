@@ -632,6 +632,58 @@ const KEYMAP = {
       "require-prior-idle-ms": 0
     },
     {
+      "name": "number_tab_previous_win",
+      "binding": "&kp LC(LS(TAB))",
+      "positions": [
+        11,
+        12
+      ],
+      "layers": [
+        6
+      ],
+      "timeout-ms": 45,
+      "require-prior-idle-ms": 150
+    },
+    {
+      "name": "number_tab_next_win",
+      "binding": "&kp LC(TAB)",
+      "positions": [
+        12,
+        13
+      ],
+      "layers": [
+        6
+      ],
+      "timeout-ms": 45,
+      "require-prior-idle-ms": 150
+    },
+    {
+      "name": "number_tab_previous_mac",
+      "binding": "&kp RC(LS(TAB))",
+      "positions": [
+        11,
+        12
+      ],
+      "layers": [
+        7
+      ],
+      "timeout-ms": 45,
+      "require-prior-idle-ms": 150
+    },
+    {
+      "name": "number_tab_next_mac",
+      "binding": "&kp RC(TAB)",
+      "positions": [
+        12,
+        13
+      ],
+      "layers": [
+        7
+      ],
+      "timeout-ms": 45,
+      "require-prior-idle-ms": 150
+    },
+    {
       "name": "win_ctrl_enter",
       "binding": "&kp RC(ENTER)",
       "positions": [
