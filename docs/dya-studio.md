@@ -40,9 +40,24 @@ Studioは起動時にロックされます。解除キーはL2の位置35（通�
 
 親指のタブ切替、F配列のウィンドウ配置は専用のジェスチャー経路を使います。`mouse`・`scroll`・`pad` の調整ではジェスチャーのしきい値を変えません。Enter保持中のH／J／Kによる縦横制限は、`scroll` の後段で適用します。
 
-この対応範囲はフォーク元のv0.3対応版に基づきます。Webからのコンボ・マクロの新規作成／編集、電池履歴、OS自動判定、DYAの新しい汎用Custom Settingsや慣性処理は含みません。設定ファイルにある既存コンボとマクロは引き続き使えます。
+## マクロとコンボ
+
+右側USB → J＋K＋L＋Enter → 左親指Shift位置 → 接続 → 「マクロ&コンボ」 → 編集 → 保存 → 再接続して確認
+
+| 種類 | 初期値 | 上限 |
+|---|---|---|
+| コンボ | 35件。数字層のS＋DとD＋FはWindowsとMacで別々 | 40件、各2〜6キー |
+| マクロ | 0がSTUDIO_EXIT、1〜7がBT接続先0〜6と配列の切替 | 12件。名前と本体で合計1024バイト |
+
+初回は配列をバックアップして左右の通常UF2を書き込みます。Studioに以前の割り当てを保存していると、接続管理層の古いマクロ参照が残る場合があります。更新前に旧版で保存配列を確認してください。Bluetooth登録を消す settings_reset は不要です。
+
+- コンボは既存の項目を選び、キー位置・対象レイヤー・送信キー・時間を変更します。例として number_tab_next_mac は数字層のD＋F → 右Ctrl＋Tabです。変更を保存し、再接続後に設定と実際の入力を確認します。
+- マクロは名前とスロットを確認して内容を編集します。既存の割り当てはスロット番号を参照します。削除・再作成や改名で初期値との対応が変わり得ます。初期マクロは同じ名前のまま編集してください。
+- Studio解除に使う bt_select_layer と STUDIO_EXIT を両方変更する前に、別の解除経路を確保してください。Studioでの変更は本体に保存され、リポジトリの配列図とKeymap Editor出力は出荷時の値を示します。
 
 ## 実装の参照先
+
+- cormoranの [Runtime Combo](https://github.com/cormoran/zmk-feature-runtime-combo)、[Runtime Macro](https://github.com/cormoran/zmk-feature-runtime-macro)、[Custom Settings](https://github.com/cormoran/zmk-feature-custom-settings) のソースを modules/dya-* に同梱。各UPSTREAMにコミットを記録。Zephyr 3.5用にリンカー指定とスタック設定を調整し、コンボ一覧の返信領域を40件に拡張。ロック中はコンボ変更を拒否します。
 
 - 元にした対応版：[sekigon-gonnoc/zmk-keyboard-torabo-tsuki-lp `v0.3+dya-studio`](https://github.com/sekigon-gonnoc/zmk-keyboard-torabo-tsuki-lp/tree/0e8625d1bb26de8ea6f9a22698f8b8088e6b5346)。
 - ZMK本体：**v0.3ベース**の [cormoran/zmk `v0.3-branch+dya`](https://github.com/cormoran/zmk/tree/4493783ef88ce2e653bf8217c92ee17140df71e3) をコミット固定。Zephyrは3.5のままです。DYA拡張RPCのためのフォークで、v0.4への更新ではありません。

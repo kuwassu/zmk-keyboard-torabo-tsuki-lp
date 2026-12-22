@@ -41,6 +41,13 @@ output = "// Generated from config/keymap.keymap by generate-keymap.py.\nconst K
 output += json.dumps(data, ensure_ascii=False, indent=2) + ";\n"
 with (ROOT / "docs/keymap-data.js").open("w", encoding="utf-8", newline="\n") as stream:
     stream.write(output)
+# Keymap Editor understands native ZMK nodes. Export the same factory actions.
+standard_keymap = standard_keymap.replace('#include <behaviors/runtime_macro.dtsi>\n', '')
+standard_keymap = standard_keymap.replace('cormoran,runtime-combo-defaults', 'zmk,combos')
+names = re.findall(r'macro-name = "(\w+)";', standard_keymap)
+assert len(names) == 8
+standard_keymap = re.sub(r'&rmacro (\d+) *', lambda m: ('&' + names[int(m[1])].lower()).ljust(len(m[0]) if m[0].endswith(' ') else 0), standard_keymap)
+standard_keymap = standard_keymap.replace('cormoran,runtime-macro-default";', 'zmk,behavior-macro";\n            #binding-cells = <0>;').replace('macro-name =', 'label =')
 export_header = "// Generated from config/keymap.keymap by generate-keymap.py for the standard 42-key layout.\n"
 with (ROOT / "docs/keymap-editor.keymap").open("w", encoding="utf-8", newline="\n") as stream:
     stream.write(export_header + standard_keymap.rstrip() + "\n")

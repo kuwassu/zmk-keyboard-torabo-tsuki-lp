@@ -1,1 +1,4 @@
 rsource "modules/dya-ble-management/Kconfig"
+rsource "modules/dya-settings/Kconfig"
+rsource "modules/dya-combo/Kconfig"
+rsource "modules/dya-macro/Kconfig"
