@@ -4,7 +4,7 @@ import pickle, re, subprocess, sys
 workspace=Path('/workspaces/torabo')
 root=workspace/'build/torabo_tsuki_lp_right_central'
 config=(root/'zephyr/.config').read_text()
-for flag in ('ZMK_RUNTIME_MACRO_STUDIO_RPC=y','ZMK_RUNTIME_COMBO_STUDIO_RPC=y','ZMK_RUNTIME_COMBO_MAX_COMBOS=40','ZMK_RUNTIME_MACRO_COUNT=12','BT_MAX_CONN=8','BT_MAX_PAIRED=8','ZMK_STUDIO_LOCKING=y','ZMK_BLE_MANAGEMENT_STUDIO_RPC=y','ZMK_SETTINGS_RPC_STUDIO=y','ZMK_RUNTIME_INPUT_PROCESSOR_STUDIO_RPC=y','ZMK_SPLIT_RELAY_EVENT=y'):
+for flag in ('BT_MAX_CONN=8','BT_MAX_PAIRED=8','ZMK_STUDIO_LOCKING=y','ZMK_BLE_MANAGEMENT_STUDIO_RPC=y','ZMK_SETTINGS_RPC_STUDIO=y','ZMK_RUNTIME_INPUT_PROCESSOR_STUDIO_RPC=y','ZMK_SPLIT_RELAY_EVENT=y'):
     assert 'CONFIG_'+flag+'\n' in config, flag
 print('PASS: seven hosts + split bond, Studio lock and DYA RPC enabled')
 left=(workspace/'build/torabo_tsuki_lp_left_peripheral/zephyr/.config').read_text()
@@ -46,6 +46,8 @@ for node, layer, divisor in [(pad,None,6),(pad.children['mac-scroller'],1,8),
     if layer is not None:
         assert node.props['layers'].val == [layer]
     entries = chain(node)
+    xy = [list(args.values()) for path,args in entries if path.endswith('/zip_xy_scaler')]
+    assert xy == ([[3,1]] if layer == 1 else []), node.name
     assert any('zip_xy_to_scroll_mapper' in path for path,_ in entries) == (layer in (8,9))
     assert list(entries[-2][1].values()) == [1,divisor]
 speed = ball.children['precision-pointer']
@@ -67,10 +69,3 @@ nanopb=workspace/'modules/lib/nanopb'
 command=['gcc','-std=c11','-Wall','-Wextra','-Werror','-I',str(header.parents[2]),'-I',str(header.parents[3]),'-I',str(nanopb),'/repo/tests/test_dya_ble_profiles.c',str(header.with_suffix('.c')),str(nanopb/'pb_common.c'),str(nanopb/'pb_encode.c'),str(nanopb/'pb_decode.c'),'-o','/tmp/test-dya-ble']
 subprocess.run(command,check=True)
 subprocess.run(['/tmp/test-dya-ble'],check=True)
-combo_header, = root.rglob('runtime_combo.pb.h')
-subprocess.run(['gcc', '-std=c11', '-Wall', '-Wextra', '-Werror',
-                '-I', str(combo_header.parents[2]), '-I', str(combo_header.parents[3]),
-                '-I', str(nanopb), '/repo/tests/test_dya_combos.c', str(combo_header.with_suffix('.c')),
-                *(str(nanopb / name) for name in ('pb_common.c', 'pb_encode.c', 'pb_decode.c')),
-                '-o', '/tmp/test-dya-combos'], check=True)
-subprocess.run(['/tmp/test-dya-combos'], check=True)

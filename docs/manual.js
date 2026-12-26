@@ -38,7 +38,7 @@ function describe(binding) {
   const [behavior,...args] = binding.split(' ');
   if (behavior === '&scroll_mode') return {label:['自由 ↕↔','縦のみ ↕','横のみ ↔'][+args[0]],sub:'1回押して選択',kind:'layer'};
   if (behavior === '&none') return {label:'—',sub:'',kind:'inactive'};
-  if (behavior === '&rmacro' && +args[0] === 0) return {label:'Studio解除',sub:'元の配列へ',kind:'layer'};
+  if (behavior === '&studio_exit') return {label:'Studio解除',sub:'元の配列へ',kind:'layer'};
   if (binding === '&kp RC(LA(E))') return {label:'Finder',sub:'⌃⌥E ホーム',kind:''};
   if (behavior === '&kp') return {label:keyName(args[0]),sub:'',kind:''};
   if (behavior === '&thumb_shift') return {label:'Shift',sub:'保持＋ボール タブ',kind:'layer'};
@@ -50,7 +50,7 @@ function describe(binding) {
   if (behavior === '&tog') return {label:'キャンセル',sub:'元の配列へ',kind:'layer'};
   if (behavior === '&mkp') return {label:({LCLK:'左クリック',MCLK:'中クリック',RCLK:'右クリック',MB4:'戻る',MB5:'進む'}[args[0]]),sub:'',kind:''};
   if (behavior === '&bt') return {label:args[0] === 'BT_DISC'?'切断 '+args[1]:args[0] === 'BT_PRV'?'前のBT':'次のBT',sub:'',kind:''};
-  if (behavior === '&rmacro') return {label:'BT '+(+args[0]-1),sub:+args[0]%2?'→ Windows':'→ Mac',kind:'layer'};
+  if (/^&(win|mac)_bt\d$/.test(behavior)) return {label:'BT '+behavior.slice(-1),sub:behavior.startsWith('&win')?'→ Windows':'→ Mac',kind:'layer'};
   return {label:binding,sub:'',kind:''};
 }
 function board(id, selected = [], mini = false) {

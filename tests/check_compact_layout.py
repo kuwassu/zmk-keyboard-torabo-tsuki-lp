@@ -57,22 +57,7 @@ for side, role, offset in [('left', 'peripheral', 0), ('right', 'central', 7)]:
         binding, = combo.props['bindings'].val
         assert 'kp' in binding.controller.labels, name
         assert list(binding.data.values()) == [keycode], name
-    assert 'cormoran,runtime-combo-defaults' in edt.get_node('/combos').compats
-    for combo, expected in zip(combos, keymap['combos']):
-        assert combo.name == expected['name']
-        for prop, field in [('key-positions','positions'), ('layers','layers')]:
-            assert combo.props[prop].val == expected[field], combo.name
-    macros = list(edt.get_node('/macros').children.values())
-    assert len(macros) == 8
-    for slot, pos in enumerate([35,5,6,7,8,9,15,16]):
-        key = layers[2].props['bindings'].val[pos]
-        assert 'rmacro' in key.controller.labels and list(key.data.values()) == [slot]
-        assert 'cormoran,runtime-macro-default' in macros[slot].compats
-        if slot:
-            select, layout = macros[slot].props['bindings'].val
-            assert 'bt' in select.controller.labels and list(select.data.values())[-1] == slot-1
-            assert 'to' in layout.controller.labels and list(layout.data.values()) == [(slot-1)%2]
-    studio = macros[0]
+    studio = layers[2].props['bindings'].val[35].controller
     unlock, leave = studio.props['bindings'].val
     assert 'studio_unlock' in unlock.controller.labels
     assert 'tog' in leave.controller.labels and list(leave.data.values()) == [2]
@@ -86,4 +71,4 @@ for side, role, offset in [('left', 'peripheral', 0), ('right', 'central', 7)]:
     assert 'lt' in toggle.controller.labels and list(toggle.data.values()) == [9, 0x00070068]
     finder = layers[9].props['bindings'].val[12]
     assert 'kp' in finder.controller.labels and list(finder.data.values()) == [0x14070008]
-    print(f'PASS: {side} compiled layout, matrix bounds, split offset, 12 layers, 35 runtime combos, 8 runtime macros and Studio unlock')
+    print(f'PASS: {side} compiled layout, matrix bounds, split offset, 12 layers, 35 combos and Studio unlock')
