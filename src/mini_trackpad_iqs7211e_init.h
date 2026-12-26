@@ -116,7 +116,7 @@
 #define XY_DYNAMIC_FILTER_BOTTOM_BETA            0x07
 #define XY_DYNAMIC_FILTER_STATIC_FILTER_BETA     0x80
 #define STATIONARY_TOUCH_MOV_THRESHOLD           0x14
-#define FINGER_SPLIT_FACTOR                      0x00 // 0x00 = 1 finger mode
+#define FINGER_SPLIT_FACTOR                      0x03 // IQS7211E driver default for separating adjacent fingers
 #define X_TRIM_VALUE                             0x14
 #define Y_TRIM_VALUE                             0x14
 

@@ -36,6 +36,24 @@ for name,divisor in (('win-scroller',2),('mac-scroller',12)):
     assert list(entries[-3][1].values())==[1,divisor]
 assert list(chain(pad)[-2][1].values())==[1,6]
 assert list(chain(pad.children['mac-scroller'])[-2][1].values())==[1,8]
+with (workspace/'build/torabo_tsuki_lp_left_peripheral/zephyr/edt.pickle').open('rb') as f:
+    peripheral = pickle.load(f)
+sensor = next(n for n in peripheral.nodes if 'azoteq,iqs7211e' in n.compats)
+assert not sensor.props['scroller-mode'].val
+assert list(pad.children).index('mac-function') < list(pad.children).index('mac-scroller')
+for node, layer, divisor in [(pad,None,6),(pad.children['mac-scroller'],1,8),
+                             (pad.children['win-function'],8,6),(pad.children['mac-function'],9,8)]:
+    if layer is not None:
+        assert node.props['layers'].val == [layer]
+    entries = chain(node)
+    assert any('zip_xy_to_scroll_mapper' in path for path,_ in entries) == (layer in (8,9))
+    assert list(entries[-2][1].values()) == [1,divisor]
+speed = ball.children['precision-pointer']
+assert speed.props['layers'].val == [6,7]
+assert chain(speed)[-2][0].endswith('/zip_xy_scaler')
+assert list(chain(speed)[-2][1].values()) == [1,5]
+assert chain(speed)[-1] == chain(ball)[-1]
+print('PASS: pad XY, F-layer scroll and number-layer 1/5 pointer')
 for label in ('mouse','scroll','pad'):
     node=next(n for n in edt.nodes if n.props.get('processor-label') and n.props['processor-label'].val==label)
     assert node.props['scale-multiplier'].val==1 and node.props['scale-divisor'].val==1

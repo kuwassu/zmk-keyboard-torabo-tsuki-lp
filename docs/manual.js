@@ -15,8 +15,8 @@ const descriptions = [
   'Y / U / I / O / P / H / Jで接続先0〜6を選択。左親指Shift位置でStudio解除と同時に元の配列へ。EnterかEscでキャンセル。',
   'キーは基本配列を引継ぎ。左親指Shiftを離すと解除。',
   '矢印・記号・編集。ZはUndo／Shift、/は右Shift。RはWin：F2、Mac：Enter。',
-  '上段：1〜0。右手：テンキー。Spaceを離すと基本配列へ。',
-  'F1〜F12とウィンドウ操作。押していた親指キーを離すと解除。',
+  '上段：1〜0。右手：テンキー。右ボールは移動量1/5。Spaceを離すと基本配列へ。',
+  'F1〜F12とウィンドウ操作。左パッドは1本指でスクロール。押していた親指キーを離すと解除。',
   'H：自由、J：縦のみ、K：横のみ。Enterを離すと解除。'
 ];
 let os = 'win', group = 0, showPositions = false, comboScope = 'current', selectedCombo = null;

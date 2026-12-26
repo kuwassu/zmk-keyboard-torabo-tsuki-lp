@@ -69,6 +69,15 @@
             <&zip_mouse_gesture>,
             <&zip_xy_scaler 0 1>;
     };
+
+    // Keep the gesture and Enter-scroll overrides above this one.
+    precision-pointer {
+        layers = <6 7>;
+        input-processors =
+            <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
+            <&zip_xy_scaler 1 5>,
+            <&mouse_runtime_input_processor>;
+    };
 };
 
 &size_s_transform {
