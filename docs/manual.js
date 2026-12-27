@@ -89,7 +89,7 @@ const comboInfo = {
   win_close:['ウィンドウを閉じる（Alt＋F4）','system'],mac_close:['アプリを終了（Cmd＋Q）','system'],
   bt_select_layer:['Bluetooth管理を開く／閉じる','system'],
   bt_clear:['現在のBT登録を削除','system'],bt_clear_all:['すべてのBT登録を削除','system'],mac_layout:['Mac配列へ切替','system'],win_layout:['Windows配列へ切替','system'],
-  left_kakko:['( を入力','symbol'],right_kakko:[') を入力','symbol'],left_namikakko:['{ を入力','symbol'],right_namikakko:['} を入力','symbol'],left_kakukakko:['[ を入力','symbol'],right_kakukako:['] を入力','symbol'],plus:['+ を入力','symbol'],asterisk:['* を入力','symbol'],
+  left_kakko:['( を入力','symbol'],right_kakko:[') を入力','symbol'],left_namikakko:['{ を入力','symbol'],right_namikakko:['} を入力','symbol'],left_kakukakko:['[ を入力','symbol'],right_kakukako:['] を入力','symbol'],
   left_click:['左クリック','mouse'],right_click:['右クリック','mouse'],middle_click:['中クリック','mouse'],undo_click:['戻る（ボタン4）','mouse'],redo_click:['進む（ボタン5）','mouse'],kana:['かな入力へ','system'],eisu:['英数入力へ','system'],left_win_win:['Winキー（左手）','system'],right_win_win:['Winキー（右手）','system'],left_mac_ctrl:['右Ctrl（左手）','system'],right_mac_ctrl:['右Ctrl（右手）','system']
 };
 const layerEnabled = id => KEYMAP.layers[id].enabled !== false;
@@ -105,7 +105,7 @@ function comboHint(c) {
   if (c.name==='win_ctrl_enter'||c.name==='mac_cmd_enter') return '基本配列で右親指のTabとEnterを100ms以内に重ねます。押す順序は自由で、直前の入力後も有効です。';
   if (c.name.endsWith('_close')) return 'Fキーの配列で入力を止め、A＋S＋Dをほぼ同時に押します。';
   if (c.name==='eisu') return '左手の薬指＋人差し指（S＋F）で英数へ。間のDは押しません。';
-  if (c.name==='kana') return '右手の人差し指＋薬指（J＋L）でかなへ。間のKは押しません。基本配列・数字層ではJ＋K＋Lが中クリックです。';
+  if (c.name==='kana') return '右手の人差し指＋薬指（J＋L）でかなへ。間のKは押しません。基本・数字・記号層ではJ＋K＋Lが中クリックです。';
   if (c.name==='bt_select_layer') return '入力を止めて4キーをほぼ同時に押し、すべて離します。接続管理では同じコンボで閉じます。';
   if (c.name.startsWith('bt_clear')) return 'J＋K＋L＋EnterでL2を開き、全部離してから同時押し。'+(c.name==='bt_clear_all'?'全スロット':'現在選択中のスロット')+'の登録を削除します。削除後もL2です。EnterかEscで戻ります。';
   if (c.name.endsWith('_layout')) return 'L0・L1の両方で有効。150ms入力を止め、45ms以内にT＋YでWindows、G＋HでMacへ。接続先を変えずに配列だけ切り替えます。';

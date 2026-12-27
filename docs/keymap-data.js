@@ -880,30 +880,6 @@ const KEYMAP = {
       ]
     },
     {
-      "name": "plus",
-      "binding": "&kp LS(SEMI)",
-      "positions": [
-        16,
-        17
-      ],
-      "layers": [
-        4,
-        5
-      ]
-    },
-    {
-      "name": "asterisk",
-      "binding": "&kp LS(APOS)",
-      "positions": [
-        17,
-        18
-      ],
-      "layers": [
-        4,
-        5
-      ]
-    },
-    {
       "name": "left_click",
       "binding": "&mkp LCLK",
       "positions": [
@@ -913,6 +889,8 @@ const KEYMAP = {
       "layers": [
         0,
         1,
+        4,
+        5,
         6,
         7
       ]
@@ -927,6 +905,8 @@ const KEYMAP = {
       "layers": [
         0,
         1,
+        4,
+        5,
         6,
         7
       ]
@@ -942,6 +922,8 @@ const KEYMAP = {
       "layers": [
         0,
         1,
+        4,
+        5,
         6,
         7
       ]

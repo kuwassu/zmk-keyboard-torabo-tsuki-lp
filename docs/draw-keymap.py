@@ -81,7 +81,7 @@ for body in re.findall(r'\w+\s*\{([^{}]*key-positions[^{}]*)\}',src):
     result = decode(prop('bindings')[1:],ids[0])
     result = {'配列 L0':'Win','配列 L1':'Mac'}.get(result,result)
     combos.append(dict(p=list(map(int,prop('key-positions').split())),k=result,l=[list(layers)[n] for n in ids]))
-assert len(combos)==37
+assert len(combos)==35
 def render(i):
     layer_name = list(layers)[i]
     layer = layers[layer_name]
@@ -92,6 +92,8 @@ def render(i):
         card.append(f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="{size}" fill="{fill}">{escape(s)}</text>')
 
     label(25,40,f'L{i}   /   {names[i]}',24,color,'start')
+    if i in (4,5):
+        label(308,36,'Shift ＋ , → +    /    Shift ＋ . → *',14,color)
     label(1054,39,tips[i],19,'#34475a','end')
     colors = {2:'#a74213', 3:'#007264', 4:'#6842a2'}
     for count,x in [(2,414),(3,514),(4,614)]:

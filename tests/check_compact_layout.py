@@ -40,7 +40,7 @@ for side, role, offset in [('left', 'peripheral', 0), ('right', 'central', 7)]:
         jk = layers[index].props['bindings'].val[16:18]
         assert [list(b.data.values())[0] for b in jk] == codes
     combos = list(edt.get_node('/combos').children.values())
-    assert len(combos) == len(keymap['combos']) == 37
+    assert len(combos) == len(keymap['combos']) == 35
     for combo in combos:
         assert all(0 <= pos < 42 for pos in combo.props['key-positions'].val), combo.name
     for name, positions, code, idle in [
@@ -52,10 +52,13 @@ for side, role, offset in [('left', 'peripheral', 0), ('right', 'central', 7)]:
         assert props['timeout-ms'].val == 45 and props['require-prior-idle-ms'].val == idle
         assert list(props['bindings'].val[0].data.values()) == [code]
     for name, positions in [('left_click',[16,17]), ('right_click',[17,18]),
-                            ('middle_click',[16,17,18]), ('plus',[16,17]), ('asterisk',[17,18])]:
+                            ('middle_click',[16,17,18]), ('left_kakukakko',[28,29]), ('right_kakukako',[29,30])]:
         props = edt.get_node('/combos/'+name).props
         assert props['key-positions'].val == positions
-        assert props['layers'].val == ([0,1,6,7] if name.endswith('click') else [4,5])
+        assert props['layers'].val == ([0,1,4,5,6,7] if name.endswith('click') else [4,5])
+    for index in (4, 5):
+        keys = layers[index].props['bindings'].val
+        assert [list(b.data.values())[0] for b in keys[29:31]] == [0x70033, 0x70034]
     question = edt.get_node('/combos/question_mark')
     assert [coords[p] for p in question.props['key-positions'].val] == [(3, 1), (3, 8)]
     assert question.props['layers'].val == [0, 1]
@@ -87,4 +90,4 @@ for side, role, offset in [('left', 'peripheral', 0), ('right', 'central', 7)]:
     assert 'lt' in toggle.controller.labels and list(toggle.data.values()) == [9, 0x00070068]
     finder = layers[9].props['bindings'].val[12]
     assert 'kp' in finder.controller.labels and list(finder.data.values()) == [0x14070008]
-    print(f'PASS: {side} compiled layout, matrix bounds, split offset, 12 layers, 37 combos and Studio unlock')
+    print(f'PASS: {side} compiled layout, matrix bounds, split offset, 12 layers, 35 combos and Studio unlock')
