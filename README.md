@@ -1,6 +1,8 @@
 
 [torabo-tsuki LP](https://github.com/sekigon-gonnoc/torabo-tsuki-lp)用のZMKファームウェア
 
+[全12層の配列と同時押しコンボを見る](docs/torabo-tsuki.svg)
+
 * _centralがついているuf2をトラックボールがついている方に、_peripheralを反対側に書き込んでください
 * [Keymap Editor](https://nickcoutsos.github.io/keymap-editor/) で開く場合は、標準42キー用の[読み込みファイル](docs/keymap-editor.keymap)と[配列JSON](config/info.json)を使います。[読み込み手順](docs/torabotsuki-xs.html#keymap-editor)。実機の割り当てはZMK Studioからも編集できます。
 
@@ -55,3 +57,11 @@ Fレイヤー（L8 / L9）の閉じる操作は `A + S + D` の3キー同時押�
 Spaceの数字レイヤー切替（L0 / L1）は専用のtap-preferred・150ms判定です。150ms未満で離せば、次のキーと押す時間が重なっても空白・変換になります。150ms長押しでL6 / L7へ入ります。他のレイヤーキーのhold-preferred設定は変更していません。確認時はWindows／Mac両配列で、素早い変換と150ms長押し後の数字入力、Zの200ms・/の150ms判定での文字入力とShiftを確かめてください。
 
 タブ切替の書き込み後確認：基本配列と数字・記号レイヤーでMacは右Ctrl、Windowsは左Ctrlの送信を確認し、Windows→Mac→Windowsの配列切替後も確認します。現在の構成では右側中央のファームウェアを書き換えると反映されます。Windows／Macの両配列で、親指保持＋A／EnterのShift入力、解放後の通常入力、2回押しでCapsが切り替わらないこと、保持中の左右タブ切替、未割当の上下でタブが切り替わらないこと、親指を離した後のポインター復帰を確認します。短い動きで離して再度長押しした際に前回の動きが足されないこと、Fのウィンドウ操作とEnterのスクロールが優先されること、左タッチパッドのMac用低速も確認してください。実機動作は未確認です。
+
+## キー配列と同時押しコンボ
+
+オレンジは同時押しです。隣り合う2キーの境目に動作を表示し、離れたキーや3キー以上の組み合わせは各図の下に基本配列のキー名で示します。
+
+![torabo-tsuki LP の42キー・12レイヤーと35コンボ](docs/torabo-tsuki.svg)
+
+再生成は `python3 docs/generate-keymap.py` に続けて `python3 docs/draw-keymap.py` を実行します。
