@@ -58,34 +58,16 @@ def decode(raw, layer):
     return {'trans':'▽','none':'—','to':'配列 L'+args[0] if args else ''}[op]
 
 layers = {}
-cards = []
+bindings = []
 for num, body in re.findall(r'L(\d+)_\w+\s*\{\s*bindings\s*=\s*<([^>]+)>',src):
     i = int(num)
-    assert i == len(cards)
+    assert i == len(bindings)
     keys = body.split('&')[1:]
     assert len(keys)==len(coords)==42
     layer = [decode(k,i) for k in keys]
     layers['L'+num+' '+names[i]] = layer
-    color = '#08695e' if i in mac else '#3056a0'
-    card = [f'<rect width="1080" height="346" rx="18" fill="#f1f5f8"/>']
-    def label(x,y,s,size,fill,anchor='middle'):
-        card.append(f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="{size}" fill="{fill}">{escape(s)}</text>')
-    label(25,40,f'L{num}   /   {names[i]}',24,color,'start')
-    label(1054,39,tips[i],19,'#34475a','end')
-    for j,(k,pos) in enumerate(zip(layer,coords)):
-        x,y = 21+80*pos['x'], 60+76*(pos['y']-1)
-        hold = isinstance(k,dict)
-        tap = k['t'] if hold else k
-        bg,fg = ('#e2eaf1','#667787') if tap in ['▽','—'] else (color,'white') if hold or (i==2 and j==35) else ('white','#162b43')
-        card.append(f'<g><title>{escape("&"+keys[j].strip())}</title><rect x="{x}" y="{y}" width="75" height="58" rx="9" fill="{bg}" stroke="#d6dfe7"/>')
-        label(x+37,y+(24 if hold else 36),tap,min(19, int(106/max(1,len(tap))),15 if not tap.isascii() and len(tap)>3 else 19),fg)
-        if hold:
-            label(x+37,y+45,k['h'],14,fg)
-        card.append('</g>')
-    label(818,326,'●  BALL',16,color)
-    label(24,383,'上段  タップ     /     下段  長押し      ·      ▽  下の層を使用      ·      —  無効      ·      S  Shift      ·      RC  右Ctrl      ·      オレンジ  同時押し',14,'#42566c','start')
-    cards.append(''.join(card))
-assert len(cards)==12
+    bindings.append(keys)
+assert len(bindings)==12
 svg = '<svg xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-weight="600" viewBox="0 0 1080 '
 out = root/'docs'
 physical = [k['t'] if isinstance(k,dict) else k for k in next(iter(layers.values()))]
@@ -100,40 +82,102 @@ for body in re.findall(r'\w+\s*\{([^{}]*key-positions[^{}]*)\}',src):
     result = {'配列 L0':'Win','配列 L1':'Mac'}.get(result,result)
     combos.append(dict(p=list(map(int,prop('key-positions').split())),k=result,l=[list(layers)[n] for n in ids]))
 assert len(combos)==35
-# Keep the small two-key badges on the actual key boundary. Longer chords
-# share keys with those badges, so spell out their physical keys underneath.
-def render(i, card):
-    extra = []
-    for n,c in enumerate(combos):
-        if list(layers)[i] not in c['l']:
-            continue
-        pos, result = c['p'], c['k']
-        chord = ' + '.join(physical[j] for j in pos)
-        title = escape(chord+' → '+result)
-        group = f'<g class="combo combopos-{n}"><title>{title}</title>'
-        a,b = [coords[j] for j in pos[:2]]
-        if len(pos)==2 and a['y']==b['y'] and abs(a['x']-b['x'])==1:
-            x = 58+40*(a['x']+b['x'])
-            y = 60+76*(a['y']-1)+57
-            text = {'左クリック':'左Click','右クリック':'右Click',
-                    'Ctrl+S+Tab':'前タブ','RC+S+Tab':'前タブ',
-                    'Ctrl+Tab':'次タブ','RC+Tab':'次タブ'}.get(result,result)
-            w = 30 if len(text)==1 else 60
-            card += (group+f'<rect x="{x-w//2}" y="{y-12}" width="{w}" height="24" rx="8" fill="#a63b17"/>'
-                     f'<text x="{x}" y="{y+5}" font-size="15" text-anchor="middle" fill="white">{escape(text)}</text></g>')
-        else:
-            extra.append((group,chord,result))
-    height = 399+40*((len(extra)+2)//3)
-    card = card.replace('y="383"',f'y="{height-13}"')
-    card = card.replace('height="346"',f'height="{height}"',1)
-    for j,(group,chord,result) in enumerate(extra):
-        x,y = 21+348*(j%3), 362+40*(j//3)
-        card += (group+f'<rect x="{x}" y="{y}" width="339" height="34" rx="9" fill="#ffebdf"/>'
-                 f'<text x="{x+11}" y="{y+23}" font-size="16" fill="#843217">{escape(chord)}</text>'
-                 f'<text x="{x+327}" y="{y+23}" text-anchor="end" font-size="16" fill="#622407">→ {escape(result)}</text></g>')
-    return height,card
+# Pack overlapping key spans on separate tracks. Each dot is a pressed key;
+# a line crossing another column without a dot skips that key.
+palette = ['#a93c12', '#006e67', '#6540a6', '#195aa6', '#a62561', '#445867']
 
-panels = [render(i,c) for i,c in enumerate(cards)]
+def render(i):
+    layer_name = list(layers)[i]
+    layer = layers[layer_name]
+    color = '#08695e' if i in mac else '#3056a0'
+    card = []
+
+    def label(x,y,s,size,fill,anchor='middle'):
+        card.append(f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="{size}" fill="{fill}">{escape(s)}</text>')
+
+    label(25,40,f'L{i}   /   {names[i]}',24,color,'start')
+    label(1054,39,tips[i],19,'#34475a','end')
+    tracks = {r: [] for r in range(1,5)}
+    for n,c in sorted(enumerate(combos), key=lambda item: len(item[1]['p'])):
+        if layer_name not in c['l']:
+            continue
+        pos = [coords[j] for j in c['p']]
+        row = max(p['y'] for p in pos)
+        xs = sorted(58+80*p['x'] for p in pos if p['y']==row)
+        cross = len(xs)!=len(pos)
+        if cross:
+            # Tab + Enter follows the outside edge to avoid crossing keycaps.
+            assert len(pos)==2 and min(p['y'] for p in pos)==2 and row==4
+            assert any(p['x']==12 and p['y']==2 for p in pos)
+            xs.append(1067)
+        side = 'left' if xs[-1]<540 else 'right' if xs[0]>540 else 'middle'
+        lo = xs[0] - (218 if side=='right' else 10)
+        hi = xs[-1] + (218 if side=='left' else 10)
+        for lane in tracks[row]:
+            if all(b<lo or a>hi for a,b,*_ in lane):
+                break
+        else:
+            lane = []
+            tracks[row].append(lane)
+        lane.append((lo,hi,n,xs,side,cross))
+
+    y = 60
+    for row,lanes in tracks.items():
+        for j,(k,pos) in enumerate(zip(layer,coords)):
+            if pos['y']!=row:
+                continue
+            x = 21+80*pos['x']
+            hold = isinstance(k,dict)
+            tap = k['t'] if hold else k
+            bg,fg = ('#e2eaf1','#586b7d') if tap in ['▽','—'] else (color,'white') if hold or tap=='Studio' else ('white','#162b43')
+            card.append(f'<g><title>{escape("&"+bindings[i][j].strip())}</title><rect x="{x}" y="{y}" width="75" height="58" rx="9" fill="{bg}" stroke="#d6dfe7"/>')
+            label(x+37,y+(24 if hold else 36),tap,min(19, int(106/max(1,len(tap))),15 if not tap.isascii() and len(tap)>3 else 19),fg)
+            if hold:
+                label(x+37,y+45,k['h'],14,fg)
+            card.append('</g>')
+        if row==2:
+            enter_y = y+29
+        if row==4:
+            label(818,y+36,'●  BALL',16,color)
+        for x in sorted({x for lane in lanes for _,_,_,xs,_,_ in lane for x in xs if x<1067}):
+            last = max(t for t,lane in enumerate(lanes) if any(x in entry[3] for entry in lane))
+            card.append(f'<path d="M{x} {y+58}v{19+28*last}" stroke="#a1b4c6" stroke-width="1.5" stroke-dasharray="3 3"/>')
+        for t,lane in enumerate(lanes):
+            cy = y+77+28*t
+            for _,_,n,xs,side,cross in lane:
+                c = combos[n]
+                chord = '+'.join(physical[j] for j in c['p'])
+                result = c['k']
+                text = {'Ctrl+S+Tab':'前タブ','RC+S+Tab':'前タブ','Ctrl+Tab':'次タブ','RC+Tab':'次タブ'}.get(result,result)
+                ink = palette[t]
+                card.append(f'<g class="combo combopos-{n}"><title>{escape(chord+" → "+result)}</title>')
+                path = f'M{xs[0]} {cy}H{xs[-1]}'
+                dots = [(x,cy) for x in xs]
+                if cross:
+                    path += f'V{enter_y}H1056'
+                    dots[-1] = (1056,enter_y)
+                card.append(f'<path d="{path}" fill="none" stroke="{ink}" stroke-width="3" stroke-linejoin="round"/>')
+                for dx,dy in dots:
+                    card.append(f'<circle cx="{dx}" cy="{dy}" r="6" fill="{ink}" stroke="white" stroke-width="1.5"/>')
+                width = max(48, 18+sum(9 if ch.isascii() else 15 for ch in text))
+                if side=='middle':
+                    cx = (xs[0]+xs[-1])//2
+                elif side=='left':
+                    cx = xs[-1]+14+width//2
+                else:
+                    cx = xs[0]-14-width//2
+                card.append(f'<rect x="{cx-width//2}" y="{cy-11}" width="{width}" height="22" rx="7" fill="{ink}"/>')
+                label(cx,cy+5,text,15,'white')
+                if side!='middle':
+                    direction = 1 if side=='left' else -1
+                    label(cx+direction*(width//2+9),cy+5,chord,14,ink,'start' if direction==1 else 'end')
+                card.append('</g>')
+        y += 70+28*len(lanes)
+    label(24,y+15,'● のキーを同時押し   /   点のないキーは押さない       ·       下段  長押し       ·       ▽  下層       ·       —  無効       ·       S  Shift       ·       RC  右Ctrl',14,'#42566c','start')
+    h = y+32
+    return h, f'<rect width="1080" height="{h}" rx="18" fill="#f1f5f8"/>'+''.join(card)
+
+panels = [render(i) for i in range(len(layers))]
 offset = 0
 groups = []
 for height,card in panels:
