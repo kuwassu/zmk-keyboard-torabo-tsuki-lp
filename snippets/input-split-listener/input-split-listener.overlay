@@ -27,15 +27,16 @@
         compatible = "zmk,input-listener";
         device = <&pointing_device_split>;
         status = "okay";
+        // Zero native two-finger wheel events before Fn maps single-finger XY to scroll.
         input-processors =
-            <&zip_scroll_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
+            <&zip_scroll_scaler 0 1>,
             <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
             <&zip_scroll_scaler 1 6>,
             <&pad_runtime_input_processor>;
         win-function {
             layers = <8>;
             input-processors =
-                <&zip_scroll_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
+                <&zip_scroll_scaler 0 1>,
                 <&zip_xy_transform INPUT_TRANSFORM_X_INVERT>,
                 <&zip_xy_to_scroll_mapper>,
                 <&zip_scroll_scaler 1 6>,
@@ -44,7 +45,7 @@
         mac-function {
             layers = <9>;
             input-processors =
-                <&zip_scroll_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
+                <&zip_scroll_scaler 0 1>,
                 <&zip_xy_transform INPUT_TRANSFORM_X_INVERT>,
                 <&zip_xy_to_scroll_mapper>,
                 <&zip_scroll_scaler 1 8>,
@@ -53,7 +54,7 @@
         mac-scroller {
             layers = <1>;
             input-processors =
-                <&zip_scroll_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
+                <&zip_scroll_scaler 0 1>,
                 <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
                 <&zip_xy_scaler 3 1>,
                 <&zip_scroll_scaler 1 8>,

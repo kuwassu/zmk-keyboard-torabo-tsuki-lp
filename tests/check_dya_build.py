@@ -10,6 +10,7 @@ print('PASS: seven hosts + split bond, Studio lock and DYA RPC enabled')
 left=(workspace/'build/torabo_tsuki_lp_left_peripheral/zephyr/.config').read_text()
 assert 'CONFIG_ZMK_SPLIT_RELAY_EVENT=y\n' in left
 assert 'CONFIG_ZMK_SETTINGS_RPC=y\n' in left
+assert 'CONFIG_IQS7211E_TAP_EDGE_MARGIN_PERMILLE=0\n' in left
 assert 'CONFIG_ZMK_BLE_MANAGEMENT_STUDIO_RPC=y\n' not in left
 print('PASS: peripheral settings relay without duplicate central RPC')
 sys.path.insert(0,str(workspace/'zephyr/scripts/dts/python-devicetree/src'))
@@ -46,6 +47,7 @@ for node, layer, divisor in [(pad,None,6),(pad.children['mac-scroller'],1,8),
     if layer is not None:
         assert node.props['layers'].val == [layer]
     entries = chain(node)
+    assert entries[0][0].endswith("/zip_scroll_scaler") and list(entries[0][1].values()) == [0,1]
     xy = [list(args.values()) for path,args in entries if path.endswith('/zip_xy_scaler')]
     assert xy == ([[3,1]] if layer == 1 else []), node.name
     assert any('zip_xy_to_scroll_mapper' in path for path,_ in entries) == (layer in (8,9))
