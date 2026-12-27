@@ -36,6 +36,9 @@ for side, role, offset in [('left', 'peripheral', 0), ('right', 'central', 7)]:
     layers = list(edt.get_node('/keymap').children.values())
     assert len(layers) == 12
     assert all(len(layer.props['bindings'].val) == 42 for layer in layers)
+    for index, codes in [(8, [0x7004A, 0x7004D]), (9, [0x08070050, 0x0807004F])]:
+        jk = layers[index].props['bindings'].val[16:18]
+        assert [list(b.data.values())[0] for b in jk] == codes
     combos = list(edt.get_node('/combos').children.values())
     assert len(combos) == len(keymap['combos']) == 37
     for combo in combos:

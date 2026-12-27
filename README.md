@@ -3,6 +3,8 @@
 
 基本配列で Q＋W → Esc、A＋S → Tab（45ms以内）。配列切替は150ms以上入力を止めてから、T＋Y → Windows、G＋H → Mac（45ms以内）。
 
+Space右隣を長押しして、J で行頭、K で行末へ移動します。Windows は Home／End、Mac は ⌘＋←／⌘＋→ を送信します。
+
 [全12層の配列と同時押しコンボを見る](docs/torabo-tsuki.svg)
 
 * _centralがついているuf2をトラックボールがついている方に、_peripheralを反対側に書き込んでください

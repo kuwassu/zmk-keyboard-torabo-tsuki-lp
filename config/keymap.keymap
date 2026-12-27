@@ -514,7 +514,7 @@
         L8_win_left_thumb3 {
             bindings = <
 &kp F1                     &kp F2                     &kp F3                     &kp F4                     &kp F5                         &kp F6                     &kp F7                     &kp F8                     &kp F9                     &kp F10
-&kp F11                    &kp F12                    &kp LG(E)                  &trans                     &trans                         &none                      &trans                     &trans                     &kp CAPS                   &kp PRINTSCREEN
+&kp F11                    &kp F12                    &kp LG(E)                  &trans                     &trans                         &none                      &kp HOME                   &kp END                    &kp CAPS                   &kp PRINTSCREEN
 &trans                     &trans                     &trans                     &trans                     &trans                     &trans                         &trans                     &trans                     &trans                     &trans                     &trans                     &trans
 &trans                     &trans                     &trans                     &trans                     &trans                     &trans                         &trans                     &trans                                                                           &trans                     &trans
 #if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
@@ -528,7 +528,7 @@
         L9_mac_left_thumb3 {
             bindings = <
 &kp F1                     &kp F2                     &kp F3                     &kp F4                     &kp F5                         &kp F6                     &kp F7                     &kp F8                     &kp F9                     &kp F10
-&kp F11                    &kp F12                    &kp RC(LA(E))              &trans                     &trans                         &none                      &trans                     &trans                     &kp CAPS                   &kp LG(LS(N4))
+&kp F11                    &kp F12                    &kp RC(LA(E))              &trans                     &trans                         &none                      &kp LG(LEFT)               &kp LG(RIGHT)              &kp CAPS                   &kp LG(LS(N4))
 &trans                     &trans                     &trans                     &trans                     &trans                     &trans                         &trans                     &trans                     &trans                     &trans                     &trans                     &trans
 &trans                     &trans                     &trans                     &trans                     &trans                     &trans                         &trans                     &trans                                                                           &trans                     &trans
 #if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
