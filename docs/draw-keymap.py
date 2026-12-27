@@ -10,7 +10,7 @@ coords = json.loads((root/'config/info.json').read_text())['layouts']['LAYOUT'][
 for pos in coords:
     pos['x'] -= 1
 names = 'Windows Mac 接続管理 タブ移動 記号・Win 記号・Mac 数字・Win 数字・Mac Fn・Win Fn・Mac メディア・Win メディア・Mac'.split()
-tips = ['Q + W', 'Q + W + E', 'J + K + L + Enter', '左親指 Shift ＋ ボール'] + [s for s in ['Bspc 長押し','Space 長押し','Space 右隣を長押し','Enter 長押し'] for _ in range(2)]
+tips = ['T + Y', 'G + H', 'J + K + L + Enter', '左親指 Shift ＋ ボール'] + [s for s in ['Bspc 長押し','Space 長押し','Space 右隣を長押し','Enter 長押し'] for _ in range(2)]
 labels = dict(LEFT_SHIFT='Shift', RIGHT_SHIFT='Shift', LEFT_GUI='Win', LGUI='Win', LALT='Alt',
               LEFT_ALT='Alt', LCTRL='Ctrl', RCTRL='R Ctrl', RIGHT_CONTROL='R Ctrl', FSLH='/', SLASH='/',
               PERIOD='.', DOT='.', COMMA=',', MINUS='-', LEFT='←', RIGHT='→', UP='↑', DOWN='↓',
@@ -81,7 +81,7 @@ for body in re.findall(r'\w+\s*\{([^{}]*key-positions[^{}]*)\}',src):
     result = decode(prop('bindings')[1:],ids[0])
     result = {'配列 L0':'Win','配列 L1':'Mac'}.get(result,result)
     combos.append(dict(p=list(map(int,prop('key-positions').split())),k=result,l=[list(layers)[n] for n in ids]))
-assert len(combos)==35
+assert len(combos)==37
 def render(i):
     layer_name = list(layers)[i]
     layer = layers[layer_name]

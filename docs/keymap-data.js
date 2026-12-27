@@ -783,26 +783,29 @@ const KEYMAP = {
       "name": "mac_layout",
       "binding": "&to 1",
       "positions": [
-        0,
-        1,
-        2
+        14,
+        15
       ],
       "layers": [
         0,
         1
-      ]
+      ],
+      "timeout-ms": 45,
+      "require-prior-idle-ms": 150
     },
     {
       "name": "win_layout",
       "binding": "&to 0",
       "positions": [
-        0,
-        1
+        4,
+        5
       ],
       "layers": [
         0,
         1
-      ]
+      ],
+      "timeout-ms": 45,
+      "require-prior-idle-ms": 150
     },
     {
       "name": "left_kakko",
@@ -1052,6 +1055,34 @@ const KEYMAP = {
         7,
         9
       ]
+    },
+    {
+      "name": "qw_escape",
+      "binding": "&kp ESC",
+      "positions": [
+        0,
+        1
+      ],
+      "layers": [
+        0,
+        1
+      ],
+      "timeout-ms": 45,
+      "require-prior-idle-ms": 0
+    },
+    {
+      "name": "as_tab",
+      "binding": "&kp TAB",
+      "positions": [
+        10,
+        11
+      ],
+      "layers": [
+        0,
+        1
+      ],
+      "timeout-ms": 45,
+      "require-prior-idle-ms": 0
     }
   ]
 };

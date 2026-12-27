@@ -78,6 +78,7 @@ function board(id, selected = [], mini = false) {
   return `<svg class="keyboard" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 402" role="img" aria-label="${esc(mini?selectedLabel+' の同時押し位置図':(os==='win'?'Windows':'Mac')+' L'+id+' '+KEYMAP.layers[id].name+' 配列図')}"><text class="hand" x="12" y="16">LEFT</text><text class="hand" x="840" y="16">RIGHT</text>${keys}${ball}</svg>`;
 }
 const comboInfo = {
+  qw_escape:['Esc','system'],as_tab:['Tab','system'],
   question_mark:['? を入力','symbol'],
   number_tab_previous_win:['前のタブ（Ctrl＋Shift＋Tab）','system'],number_tab_next_win:['次のタブ（Ctrl＋Tab）','system'],
   number_tab_previous_mac:['前のタブ（右Ctrl＋Shift＋Tab）','system'],number_tab_next_mac:['次のタブ（右Ctrl＋Tab）','system'],
@@ -97,6 +98,7 @@ const isCurrentCombo = combo => layerEnabled(layerId()) && combo.layers.includes
 const osCombos = () => KEYMAP.combos.filter(c => c.layers.some(layerVisible));
 const comboKeyNames = c => c.positions.map(p => describe(KEYMAP.layers[+(os==='mac')].bindings[p]).label);
 function comboHint(c) {
+  if (['qw_escape','as_tab'].includes(c.name)) return '基本配列で45ms以内に同時押し。元のEscとTabも使えます。';
   if (c.name==='question_mark') return '基本配列のWindows／Macで使えます。Zと右小指の/（JISの「・」）を重ねて押します。文字として順に打つときは、いったんキーを離してください。';
   if (c.name==='mac_half_width_space') return 'Spaceと右親指のBspcを100ms以内に重ねる → F14 → Mac Trioで半角スペース。';
   if (c.name==='half_width_space') return 'Spaceとトラックボール左隣のBspcを100ms以内に重ねると、短い同時押しでもShift＋Spaceを送ります。';
@@ -106,7 +108,7 @@ function comboHint(c) {
   if (c.name==='kana') return '右手の人差し指＋薬指（J＋L）でかなへ。間のKは押しません。基本配列ではJ＋K＋Lが中クリックです。';
   if (c.name==='bt_select_layer') return '入力を止めて4キーをほぼ同時に押し、すべて離します。接続管理では同じコンボで閉じます。';
   if (c.name.startsWith('bt_clear')) return 'J＋K＋L＋EnterでL2を開き、全部離してから同時押し。'+(c.name==='bt_clear_all'?'全スロット':'現在選択中のスロット')+'の登録を削除します。削除後もL2です。EnterかEscで戻ります。';
-  if (c.name.endsWith('_layout')) return 'L0・L1の両方で有効。Q＋WでWindows、Q＋W＋EでMacへ。接続先を変えずに配列だけ切り替えます。';
+  if (c.name.endsWith('_layout')) return 'L0・L1の両方で有効。150ms入力を止め、45ms以内にT＋YでWindows、G＋HでMacへ。接続先を変えずに配列だけ切り替えます。';
   return '';
 }
 function comboCategory(combo) {

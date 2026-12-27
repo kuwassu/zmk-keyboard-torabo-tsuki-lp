@@ -37,9 +37,17 @@ for side, role, offset in [('left', 'peripheral', 0), ('right', 'central', 7)]:
     assert len(layers) == 12
     assert all(len(layer.props['bindings'].val) == 42 for layer in layers)
     combos = list(edt.get_node('/combos').children.values())
-    assert len(combos) == len(keymap['combos']) == 35
+    assert len(combos) == len(keymap['combos']) == 37
     for combo in combos:
         assert all(0 <= pos < 42 for pos in combo.props['key-positions'].val), combo.name
+    for name, positions, code, idle in [
+        ('qw_escape', [0,1], 0x70029, 0), ('as_tab', [10,11], 0x7002B, 0),
+        ('win_layout', [4,5], 0, 150), ('mac_layout', [14,15], 1, 150)
+    ]:
+        props = edt.get_node('/combos/'+name).props
+        assert props['key-positions'].val == positions and props['layers'].val == [0,1]
+        assert props['timeout-ms'].val == 45 and props['require-prior-idle-ms'].val == idle
+        assert list(props['bindings'].val[0].data.values()) == [code]
     question = edt.get_node('/combos/question_mark')
     assert [coords[p] for p in question.props['key-positions'].val] == [(3, 1), (3, 8)]
     assert question.props['layers'].val == [0, 1]
@@ -71,4 +79,4 @@ for side, role, offset in [('left', 'peripheral', 0), ('right', 'central', 7)]:
     assert 'lt' in toggle.controller.labels and list(toggle.data.values()) == [9, 0x00070068]
     finder = layers[9].props['bindings'].val[12]
     assert 'kp' in finder.controller.labels and list(finder.data.values()) == [0x14070008]
-    print(f'PASS: {side} compiled layout, matrix bounds, split offset, 12 layers, 35 combos and Studio unlock')
+    print(f'PASS: {side} compiled layout, matrix bounds, split offset, 12 layers, 37 combos and Studio unlock')

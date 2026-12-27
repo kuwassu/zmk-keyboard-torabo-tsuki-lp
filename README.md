@@ -1,6 +1,8 @@
 
 [torabo-tsuki LP](https://github.com/sekigon-gonnoc/torabo-tsuki-lp)用のZMKファームウェア
 
+基本配列で Q＋W → Esc、A＋S → Tab（45ms以内）。配列切替は150ms以上入力を止めてから、T＋Y → Windows、G＋H → Mac（45ms以内）。
+
 [全12層の配列と同時押しコンボを見る](docs/torabo-tsuki.svg)
 
 * _centralがついているuf2をトラックボールがついている方に、_peripheralを反対側に書き込んでください
@@ -62,6 +64,6 @@ Spaceの数字レイヤー切替（L0 / L1）は専用のtap-preferred・150ms�
 
 オレンジは2キー（境目の左右、または細線の両端）、緑は3キー（上側）、紫は4キー（下側）の同時押しです。バッジのキー名は基本配列の位置を示します。
 
-![torabo-tsuki LP の42キー・12レイヤーと35コンボ](docs/torabo-tsuki.svg)
+![torabo-tsuki LP の42キー・12レイヤーと37コンボ](docs/torabo-tsuki.svg)
 
 再生成は `python3 docs/generate-keymap.py` に続けて `python3 docs/draw-keymap.py` を実行します。
