@@ -51,6 +51,11 @@ for side, role, offset in [('left', 'peripheral', 0), ('right', 'central', 7)]:
         assert props['key-positions'].val == positions and props['layers'].val == [0,1]
         assert props['timeout-ms'].val == 45 and props['require-prior-idle-ms'].val == idle
         assert list(props['bindings'].val[0].data.values()) == [code]
+    for name, positions in [('left_click',[16,17]), ('right_click',[17,18]),
+                            ('middle_click',[16,17,18]), ('plus',[16,17]), ('asterisk',[17,18])]:
+        props = edt.get_node('/combos/'+name).props
+        assert props['key-positions'].val == positions
+        assert props['layers'].val == ([0,1,6,7] if name.endswith('click') else [4,5])
     question = edt.get_node('/combos/question_mark')
     assert [coords[p] for p in question.props['key-positions'].val] == [(3, 1), (3, 8)]
     assert question.props['layers'].val == [0, 1]
