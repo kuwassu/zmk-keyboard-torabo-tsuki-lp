@@ -34,6 +34,8 @@ Enter長押しのスクロールレイヤー（L10 / L11）では、`J`を1回�
 
 Bluetoothは7スロット（0〜6）です。0・2・4・6はWindows、1・3・5はMac配列に戻ります。中央側専用の `snippets/split-central/split-central.conf` で `CONFIG_BT_MAX_CONN=8` と `CONFIG_BT_MAX_PAIRED=8` を設定し、ホスト7枠＋左右間通信用1枠を確保しています（[ZMK公式設定](https://zmk.dev/docs/config/system#bluetooth)）。現在の `build.yaml` では右側が中央、左側が周辺です。
 
+BT層の左下3キーは、左端が「前へ」、中央は単独で無効、右端が「次へ」。0〜6を循環し、OS配列を変えずにBT層に残ります。切替後はEscかEnterで戻ります。3キー同時押しは現在の登録を削除するので、移動は1キーずつ押してください。
+
 Bluetoothの切断・登録削除もL2に集約しました。A / S / D / F / G / Z / Xでスロット0〜6を切断、左下段の修飾キー3つ（位置32・33・34）で現在の登録、Q + W + E + Rで全登録を削除します。切断・削除後はL2に留まるのでEnterかEscで戻ります。L10 / L11はスクロール・メディア操作用です。配列切替コンボはL0・L1の両方で有効です。Q + WでWindows、Q + W + EでMacへ、接続先を変えずに配列だけ切り替えます。
 
 ワンショットShiftは使いません。旧 `S + D + F` のコンボも削除しました。左親指はマクロを使わず、専用ビヘイビア `torabo,behavior-thumb-shift` で通常のShiftとタブ切替ジェスチャーを保持中だけ有効にします。

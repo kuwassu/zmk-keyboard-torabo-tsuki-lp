@@ -46,7 +46,7 @@ def decode(raw, layer):
     if op == 'bt':
         if args[0]=='BT_DISC':
             return '切断 '+args[1]
-        return {'BT_CLR':'現在の登録を削除','BT_CLR_ALL':'全登録を削除'}[args[0]]
+        return {'BT_PRV':'← 前へ','BT_NXT':'次へ →','BT_CLR':'現在の登録を削除','BT_CLR_ALL':'全登録を削除'}[args[0]]
     if op=='studio_exit':
         return 'Studio'
     if re.fullmatch(r'(win|mac)_bt[0-6]',op):

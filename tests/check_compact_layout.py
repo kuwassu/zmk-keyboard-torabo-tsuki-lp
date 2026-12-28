@@ -76,6 +76,14 @@ for side, role, offset in [('left', 'peripheral', 0), ('right', 'central', 7)]:
         binding, = combo.props['bindings'].val
         assert 'kp' in binding.controller.labels, name
         assert list(binding.data.values()) == [keycode], name
+    bt_keys = layers[2].props['bindings'].val
+    for pos, command in [(32, 2), (34, 1)]:  # BT_PRV / BT_NXT
+        assert 'bt' in bt_keys[pos].controller.labels
+        assert list(bt_keys[pos].data.values()) == [command, 0]
+    assert 'none' in bt_keys[33].controller.labels
+    clear = edt.get_node('/combos/bt_clear').props
+    assert clear['key-positions'].val == [32,33,34] and clear['layers'].val == [2]
+    assert list(clear['bindings'].val[0].data.values()) == [0, 0]
     studio = layers[2].props['bindings'].val[35].controller
     unlock, leave = studio.props['bindings'].val
     assert 'studio_unlock' in unlock.controller.labels
