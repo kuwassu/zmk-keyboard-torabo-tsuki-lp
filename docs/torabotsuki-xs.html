@@ -102,6 +102,12 @@
   <section id="bluetooth" aria-labelledby="bluetooth-title">
     <div class="section-heading"><h2 id="bluetooth-title">Bluetooth 接続・切替</h2><p>接続先の選択と切断は別の操作です。</p></div>
     <div class="notice bluetooth-entry"><strong>まず接続管理を開く：</strong>入力を止めて <kbd>J＋K＋L＋Enter</kbd> をほぼ同時に押し、すべて離します。キャンセルは <kbd>Enter</kbd> または <kbd>Esc</kbd>。</div>
+    <article class="card"><h3>右側のLEDでBT層を確認</h3>
+      <div class="operation-row"><span>BT層　●　　　●</span><span class="result-arrow">→</span><strong>1.5秒に1回</strong></div>
+      <div class="operation-row"><span>退出　● ●</span><span class="result-arrow">→</span><strong>2回光って終了</strong></div>
+      <details><summary>確認方法と通常表示の見分け方</summary><p>J＋K＋L＋Enterで入り、前・次で接続先を変えても、240ms点灯、1260ms消灯を繰り返します。Esc、Enter、接続先の直接選択、Studio解除などで抜けると、160ms消灯してから180msの点灯を150ms間隔で2回。約1.1秒空けて通常表示に戻ります。</p>
+      <p>通常の接続待ちは短い2連点滅（70msずつ）を約3秒おきに繰り返します。通常時のホスト接続は約1秒点灯。起動時の電池表示は30%以下で1回、31〜70%で2回、71%以上で3回です。BT層と退出の合図を優先し、スリープ中は消灯します。左側は変更ありません。</p></details>
+    </article>
     <article class="card"><h3>接続先を順に切り替える</h3>
       <p><kbd>← 前へ</kbd>　<kbd>無効</kbd>　<kbd>次へ →</kbd>　→　<kbd>Esc</kbd> または <kbd>Enter</kbd> で戻る</p>
       <p>BT層の左下3キーは、左端が「前へ」、中央は単独で無効、右端が「次へ」。0〜6を循環し、OS配列を変えずにBT層に残ります。切替後はEscかEnterで戻ります。3キー同時押しは現在の登録を削除するので、移動は1キーずつ押してください。</p><details><summary>BT層を抜けたか確認する</summary><p>接続中はOSのキーボードビューアで「/」を長押しし、右Shiftが点灯すれば基本配列です。BT層では「/」は無効です。未接続時はこの方法で判別できません。</p></details>
