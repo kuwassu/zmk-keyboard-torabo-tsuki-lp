@@ -27,6 +27,7 @@ def key(code, layer):
         return 'Cmd' if 'GUI' in code else 'Option'
     if re.fullmatch('N[0-9]',code):
         return code[1:]
+    if code == 'RC(SPACE)': return 'Ctrl+Space'
     if code in labels:
         return labels[code]
     if '(' in code:
@@ -81,7 +82,7 @@ for body in re.findall(r'\w+\s*\{([^{}]*key-positions[^{}]*)\}',src):
     result = decode(prop('bindings')[1:],ids[0])
     result = {'配列 L0':'Win','配列 L1':'Mac'}.get(result,result)
     combos.append(dict(p=list(map(int,prop('key-positions').split())),k=result,l=[list(layers)[n] for n in ids]))
-assert len(combos)==35
+assert len(combos)==37
 def render(i):
     layer_name = list(layers)[i]
     layer = layers[layer_name]

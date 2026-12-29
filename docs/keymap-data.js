@@ -880,6 +880,18 @@ const KEYMAP = {
       ]
     },
     {
+      "name": "symbol_plus",
+      "binding": "&kp LS(SEMI)",
+      "positions": [
+        16,
+        17
+      ],
+      "layers": [
+        4,
+        5
+      ]
+    },
+    {
       "name": "left_click",
       "binding": "&mkp LCLK",
       "positions": [
@@ -889,10 +901,20 @@ const KEYMAP = {
       "layers": [
         0,
         1,
-        4,
-        5,
         6,
         7
+      ]
+    },
+    {
+      "name": "symbol_multiply",
+      "binding": "&kp LS(APOS)",
+      "positions": [
+        17,
+        18
+      ],
+      "layers": [
+        4,
+        5
       ]
     },
     {
@@ -905,8 +927,6 @@ const KEYMAP = {
       "layers": [
         0,
         1,
-        4,
-        5,
         6,
         7
       ]
@@ -922,8 +942,6 @@ const KEYMAP = {
       "layers": [
         0,
         1,
-        4,
-        5,
         6,
         7
       ]
@@ -989,25 +1007,19 @@ const KEYMAP = {
         3
       ],
       "layers": [
-        0,
-        4,
-        6,
-        8
+        0
       ]
     },
     {
       "name": "left_mac_ctrl",
-      "binding": "&kp RCTRL",
+      "binding": "&kp RC(SPACE)",
       "positions": [
         1,
         2,
         3
       ],
       "layers": [
-        1,
-        5,
-        7,
-        9
+        1
       ]
     },
     {
@@ -1019,25 +1031,19 @@ const KEYMAP = {
         8
       ],
       "layers": [
-        0,
-        4,
-        6,
-        8
+        0
       ]
     },
     {
       "name": "right_mac_ctrl",
-      "binding": "&kp RCTRL",
+      "binding": "&kp RC(SPACE)",
       "positions": [
         6,
         7,
         8
       ],
       "layers": [
-        1,
-        5,
-        7,
-        9
+        1
       ]
     },
     {
