@@ -102,6 +102,7 @@
   <section id="bluetooth" aria-labelledby="bluetooth-title">
     <div class="section-heading"><h2 id="bluetooth-title">Bluetooth 接続・切替</h2><p>接続先の選択と切断は別の操作です。</p></div>
     <div class="notice bluetooth-entry"><strong>まず接続管理を開く：</strong>入力を止めて <kbd>J＋K＋L＋Enter</kbd> をほぼ同時に押し、すべて離します。キャンセルは <kbd>Enter</kbd> または <kbd>Esc</kbd>。</div>
+    <article class="card"><h3>OS自動判別</h3><p>USB・Bluetoothとも出力中の接続先からWindows／Macを推定します。判別できないときは現在の配列を維持します。</p><p>基本層で T＋Y → Windows 固定、G＋H → Mac 固定。BTでは接続先ごとに記憶し、USBではケーブルを抜くまで有効です。接続管理で H → 現在の出力先を自動判別に戻す → Esc／Enter で終了。</p><details><summary>切り替わらないとき</summary><p>BTの初回判別にはペアリング時の通信を使います。既存の登録や再接続では通信が省略されることがあります。誤判定時は手動で指定してください。USBで充電しながらBT側を設定するときは、先に出力先をBTにします。</p></details></article>
     <article class="card"><h3>右側のLEDでBT層を確認</h3>
       <div class="operation-row"><span>BT層　●　　　●</span><span class="result-arrow">→</span><strong>1.5秒に1回</strong></div>
       <div class="operation-row"><span>退出　● ●</span><span class="result-arrow">→</span><strong>2回光って終了</strong></div>
@@ -110,14 +111,14 @@
     </article>
     <article class="card"><h3>接続先を順に切り替える</h3>
       <p><kbd>← 前へ</kbd>　<kbd>無効</kbd>　<kbd>次へ →</kbd>　→　<kbd>Esc</kbd> または <kbd>Enter</kbd> で戻る</p>
-      <p>BT層の左下3キーは、左端が「前へ」、中央は単独で無効、右端が「次へ」。0〜6を循環し、OS配列を変えずにBT層に残ります。切替後はEscかEnterで戻ります。3キー同時押しは現在の登録を削除するので、移動は1キーずつ押してください。</p><details><summary>BT層を抜けたか確認する</summary><p>接続中はOSのキーボードビューアで「/」を長押しし、右Shiftが点灯すれば基本配列です。BT層では「/」は無効です。未接続時はこの方法で判別できません。</p></details>
+      <p>BT層の左下3キーは、左端が「前へ」、中央は単独で無効、右端が「次へ」。0〜4を循環し、BT層に残ります。切替後はEscかEnterで戻ります。3キー同時押しは現在の登録を削除するので、移動は1キーずつ押してください。</p><details><summary>BT層を抜けたか確認する</summary><p>接続中はOSのキーボードビューアで「/」を長押しし、右Shiftが点灯すれば基本配列です。BT層では「/」は無効です。未接続時はこの方法で判別できません。</p></details>
     </article>
     <div class="two bluetooth-actions">
       <article class="card connection-card" aria-labelledby="connect-title">
         <h3 id="connect-title">接続する・接続先を変える</h3>
         <ol class="connection-steps"><li>接続管理を開き、すべてのキーを離す。</li><li>下のキーから接続先を1つ選ぶ。</li><li>初回だけ、接続先のBluetooth設定でキーボードをペアリングする。</li></ol>
         <div class="slots connect-slots" aria-label="接続先の選択キーとスロット">
-          <div><kbd>Y</kbd><b>0</b><span>Windows</span></div><div><kbd>U</kbd><b>1</b><span>Mac</span></div><div><kbd>I</kbd><b>2</b><span>Windows</span></div><div><kbd>O</kbd><b>3</b><span>Mac</span></div><div><kbd>P</kbd><b>4</b><span>Windows</span></div><div><kbd>H</kbd><b>5</b><span>Mac</span></div><div><kbd>J</kbd><b>6</b><span>Windows</span></div>
+          <div><kbd>Y</kbd><b>0</b><span>接続</span></div><div><kbd>U</kbd><b>1</b><span>接続</span></div><div><kbd>I</kbd><b>2</b><span>接続</span></div><div><kbd>O</kbd><b>3</b><span>接続</span></div><div><kbd>P</kbd><b>4</b><span>接続</span></div>
         </div>
         <p class="action-result">選択後は、その接続先用の基本配列に戻ります。</p>
       </article>
@@ -125,7 +126,7 @@
         <h3 id="disconnect-title">接続を切る</h3>
         <ol><li>接続管理を開き、すべてのキーを離す。</li><li>下のキーから切断するスロットを選ぶ。</li><li>EnterまたはEscで基本配列へ戻る。</li></ol>
         <div class="slots disconnect-slots" aria-label="切断するスロットと操作キー">
-          <div><kbd>A</kbd><b>0</b><span>切断</span></div><div><kbd>S</kbd><b>1</b><span>切断</span></div><div><kbd>D</kbd><b>2</b><span>切断</span></div><div><kbd>F</kbd><b>3</b><span>切断</span></div><div><kbd>G</kbd><b>4</b><span>切断</span></div><div><kbd>Z</kbd><b>5</b><span>切断</span></div><div><kbd>X</kbd><b>6</b><span>切断</span></div>
+          <div><kbd>A</kbd><b>0</b><span>切断</span></div><div><kbd>S</kbd><b>1</b><span>切断</span></div><div><kbd>D</kbd><b>2</b><span>切断</span></div><div><kbd>F</kbd><b>3</b><span>切断</span></div><div><kbd>G</kbd><b>4</b><span>切断</span></div>
         </div>
         <p class="action-result">登録は保持されます。再接続するときは左の接続キーを使います。</p>
       </article>
@@ -140,7 +141,7 @@
 
   <section id="reference" aria-labelledby="reference-title">
     <div class="section-heading"><h2 id="reference-title">OS側の初期設定</h2><p>使い始めに1回、配列と修飾キーを設定します。</p></div>
-    <details class="setup-notes"><summary>DYA Studioで配列・接続先・ポインターを調整する</summary><p>左右ともDYA対応ファームウェアを書き込み、右側をUSB接続します。接続管理で左親指Shift位置を押してStudio解除 → 元の配列に自動復帰 → Chrome／Edgeから接続します。</p><p>37コンボと8マクロはファームウェアで設定します。</p><p>ポインティング設定は <code>mouse</code>＝右ボール、<code>scroll</code>＝右ボールのスクロール、<code>pad</code>＝左パッド。初期倍率はすべて1で、OS別速度を引き継ぎます。ジェスチャーは専用経路です。</p><p>DYA側の接続先選択では配列は変わりません。WindowsはT＋Y、MacはG＋Hで切り替えます。<a href="dya-studio.md">対応範囲・移行・保存と実機確認の手順</a>。</p></details>
+    <details class="setup-notes"><summary>DYA Studioで配列・接続先・ポインターを調整する</summary><p>左右ともDYA対応ファームウェアを書き込み、右側をUSB接続します。接続管理で左親指Shift位置を押してStudio解除 → 元の配列に自動復帰 → Chrome／Edgeから接続します。</p><p>37コンボと6マクロはファームウェアで設定します。</p><p>ポインティング設定は <code>mouse</code>＝右ボール、<code>scroll</code>＝右ボールのスクロール、<code>pad</code>＝左パッド。初期倍率はすべて1で、OS別速度を引き継ぎます。ジェスチャーは専用経路です。</p><p>DYAで接続先を選んだときも出力先に従います。<a href="dya-studio.md">対応範囲・移行・保存と実機確認の手順</a>。</p></details>
     <div class="two setup-cards">
       <article class="card"><h3>Windows</h3><ol><li>OSのキーボード配列を<strong>日本語（106/109）</strong>にする。</li><li>キーボードで <kbd>T＋Y</kbd> を押し、Windows配列にする。</li><li>配置ジェスチャーを使う場合は「設定 → システム → マルチタスク」の<strong>ウィンドウのスナップ</strong>を有効にする。</li></ol></article>
       <article class="card"><h3>Mac</h3><ol><li>OSのキーボードの種類を<strong>JIS（日本語）</strong>にし、キーボードで <kbd>G＋H</kbd> を押す。</li><li>Mac Trioのアクセシビリティを許可し、「ウィンドウ配置」をオンにする。</li></ol><p class="muted">配置にCaps → Globeの設定は不要です。</p></article>
@@ -179,9 +180,9 @@
       <p>書き込み後の確認：同じ距離をなぞり、Windows→Mac→Windowsでの速度変更、両OSの各配列での維持、縦横の方向・クリック、右ボールの移動・ジェスチャー・スクロールを確認してください。実機の速度感は未確認です。</p>
     </details>
     <details class="technical-notes"><summary>Bluetoothの構成・設定値・確認項目</summary>
-      <p>ホスト7枠＋左右間通信用1枠。中央側専用の <code>snippets/split-central/split-central.conf</code> で <code>CONFIG_BT_MAX_CONN=8</code>・<code>CONFIG_BT_MAX_PAIRED=8</code> を設定します。周辺側には適用しません。現在のビルドは右側が中央です。</p>
+      <p>ホスト5枠＋左右間通信用1枠。中央側専用の <code>snippets/split-central/split-central.conf</code> で <code>CONFIG_BT_MAX_CONN=6</code>・<code>CONFIG_BT_MAX_PAIRED=6</code> を設定します。周辺側には適用しません。現在のビルドは右側が中央です。</p>
       <p>登録削除コンボはL2のみ。現在のスロット削除は位置32・33・34、全登録削除は位置0・1・2・3です。L2は無関係な文字・クリック入力を無効にしています。</p>
-      <p>書き込み後の確認：両基本配列からL2を開き、Hで5（Mac）、Jで6（Windows）を選んでペアリングし、0〜4へ戻れることを確認します。Z／Xによる5／6の切断、Enter／Escによる終了、左右のキー入力も確認してください。実機動作は未確認です。</p>
+      <p>確認手順　Y〜Pで選択 → 前・次でBT4とBT0の循環を確認 → T＋Y／G＋Hで固定 → 接続管理のHで解除。USBとBTの両方で確認してください。</p>
     </details>
     <details class="technical-notes"><summary>Bluetooth登録を残すファームウェア更新</summary><p>ブートローダー起動 → 左右の通常UF2を直接コピー → 元の接続先へ。毎回の <code>settings_reset</code> は不要です。これを書き込むとBluetooth登録も消えます。Studioの保存配列だけを戻す場合はRestore Stock Settingsを使います。<a href="local-build.md#bluetooth登録を残して更新する">通常更新と全設定リセットの手順</a>。</p></details>
     <details class="technical-notes"><summary>42キー配列・軽量化・旧配列からの移行</summary><p>既定はSサイズの42キー。右最下段のBspcとHomeの間はボール専用で、キーを定義しません。M・Lの選択肢は外し、全12レイヤーとコンボの位置番号を揃えています。Studioに旧66キー配列を保存している場合は、バックアップ後に新しい既定配列へ戻します。<a href="compact-layout.md">測定結果・移行手順・確認方法</a>。</p></details>

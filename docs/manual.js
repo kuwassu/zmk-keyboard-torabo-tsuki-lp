@@ -12,7 +12,7 @@ const names = ['基本配列','接続先','タブ切替','記号・矢印','数�
 const triggers = ['通常入力','J＋K＋L＋Enter','親指Shift 保持','Bspc 長押し','Space 長押し','Space右隣 長押し','Enter 長押し'];
 const descriptions = [
   '短押しで文字を入力。長押しの動作はキー下段に表示。',
-  'Y / U / I / O / P / H / Jで接続先0〜6を選択。左親指Shift位置でStudio解除と同時に元の配列へ。EnterかEscでキャンセル。',
+  'Y / U / I / O / Pで接続先0〜4を選択。HでOS固定解除。左親指Shift位置でStudio解除と同時に元の配列へ。EnterかEscでキャンセル。',
   'キーは基本配列を引継ぎ。左親指Shiftを離すと解除。',
   'J＋K → +、K＋L → *。ZはUndo／Shift、/は右Shift。RはWin：F2、Mac：Enter。',
   '上段：1〜0。右手：テンキー。右ボールは移動量1/5。Spaceを離すと基本配列へ。',
@@ -50,7 +50,8 @@ function describe(binding) {
   if (behavior === '&tog') return {label:'キャンセル',sub:'元の配列へ',kind:'layer'};
   if (behavior === '&mkp') return {label:({LCLK:'左クリック',MCLK:'中クリック',RCLK:'右クリック',MB4:'戻る',MB5:'進む'}[args[0]]),sub:'',kind:''};
   if (behavior === '&bt') return {label:args[0] === 'BT_DISC'?'切断 '+args[1]:args[0] === 'BT_PRV'?'前のBT':'次のBT',sub:'',kind:''};
-  if (/^&(win|mac)_bt\d$/.test(behavior)) return {label:'BT '+behavior.slice(-1),sub:behavior.startsWith('&win')?'→ Windows':'→ Mac',kind:'layer'};
+  if (/^&auto_bt[0-4]$/.test(behavior)) return {label:'BT '+behavior.slice(-1),sub:'接続',kind:'layer'};
+  if (behavior === '&host_os') return {label:'OS自動',sub:'固定解除',kind:'layer'};
   return {label:binding,sub:'',kind:''};
 }
 function board(id, selected = [], mini = false) {
@@ -109,7 +110,7 @@ function comboHint(c) {
   if (c.name==='kana') return '右手の人差し指＋薬指（J＋L）でかなへ。間のKは押しません。基本・数字層ではJ＋K＋Lが中クリックです。';
   if (c.name==='bt_select_layer') return '入力を止めて4キーをほぼ同時に押し、すべて離します。接続管理では同じコンボで閉じます。';
   if (c.name.startsWith('bt_clear')) return 'J＋K＋L＋EnterでL2を開き、全部離してから同時押し。'+(c.name==='bt_clear_all'?'全スロット':'現在選択中のスロット')+'の登録を削除します。削除後もL2です。EnterかEscで戻ります。';
-  if (c.name.endsWith('_layout')) return 'L0・L1の両方で有効。150ms入力を止め、45ms以内にT＋YでWindows、G＋HでMacへ。接続先を変えずに配列だけ切り替えます。';
+  if (c.name.endsWith('_layout')) return 'L0・L1の両方で有効。150ms入力を止め、45ms以内にT＋YでWindows、G＋HでMacへ。手動で固定します。接続管理のHで自動に戻せます。';
   return '';
 }
 function comboCategory(combo) {

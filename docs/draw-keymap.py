@@ -50,8 +50,10 @@ def decode(raw, layer):
         return {'BT_PRV':'← 前へ','BT_NXT':'次へ →','BT_CLR':'現在の登録を削除','BT_CLR_ALL':'全登録を削除'}[args[0]]
     if op=='studio_exit':
         return 'Studio'
-    if re.fullmatch(r'(win|mac)_bt[0-6]',op):
-        return op[:3].title()+' '+op[-1]
+    if re.fullmatch(r'auto_bt[0-4]',op):
+        return 'BT '+op[-1]
+    if op == 'host_os':
+        return ['Win','Mac','OS自動'][int(args[0])]
     if op == 'tog':
         return '戻る' if layer==2 else '接続管理'
     if op == 'scroll_mode':

@@ -1,0 +1,3 @@
+description: Select Windows (0), Mac (1), or automatic host detection (2)
+compatible: "torabo,behavior-host-os"
+include: one_param.yaml

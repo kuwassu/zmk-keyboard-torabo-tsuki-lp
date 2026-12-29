@@ -9,6 +9,11 @@
 
 / {
     behaviors {
+        host_os: host_os {
+            compatible = "torabo,behavior-host-os";
+            #binding-cells = <1>;
+        };
+
         thumb_shift: thumb_shift {
             compatible = "torabo,behavior-thumb-shift";
             #binding-cells = <0>;
@@ -185,7 +190,7 @@
         };
 
         mac_layout {
-            bindings = <&to 1>;
+            bindings = <&host_os 1>;
             key-positions = <14 15>;
             timeout-ms = <45>;
             require-prior-idle-ms = <150>;
@@ -193,7 +198,7 @@
         };
 
         win_layout {
-            bindings = <&to 0>;
+            bindings = <&host_os 0>;
             key-positions = <4 5>;
             timeout-ms = <45>;
             require-prior-idle-ms = <150>;
@@ -339,54 +344,42 @@
             label = "STUDIO_EXIT";
         };
 
-        win_bt0: win_bt0 {
+        auto_bt0: auto_bt0 {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&bt BT_SEL 0 &to 0>;
-            label = "WIN_BT0";
+            bindings = <&bt BT_SEL 0 &tog 2>;
+            label = "AUTO_BT0";
         };
 
-        mac_bt1: mac_bt1 {
+        auto_bt1: auto_bt1 {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&bt BT_SEL 1 &to 1>;
-            label = "MAC_BT1";
+            bindings = <&bt BT_SEL 1 &tog 2>;
+            label = "AUTO_BT1";
         };
 
-        win_bt2: win_bt2 {
+        auto_bt2: auto_bt2 {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&bt BT_SEL 2 &to 0>;
-            label = "WIN_BT2";
+            bindings = <&bt BT_SEL 2 &tog 2>;
+            label = "AUTO_BT2";
         };
 
-        mac_bt3: mac_bt3 {
+        auto_bt3: auto_bt3 {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&bt BT_SEL 3 &to 1>;
-            label = "MAC_BT3";
+            bindings = <&bt BT_SEL 3 &tog 2>;
+            label = "AUTO_BT3";
         };
 
-        win_bt4: win_bt4 {
+        auto_bt4: auto_bt4 {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&bt BT_SEL 4 &to 0>;
-            label = "WIN_BT4";
+            bindings = <&bt BT_SEL 4 &tog 2>;
+            label = "AUTO_BT4";
         };
 
-        mac_bt5: mac_bt5 {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&bt BT_SEL 5 &to 1>;
-            label = "MAC_BT5";
-        };
 
-        win_bt6: win_bt6 {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&bt BT_SEL 6 &to 0>;
-            label = "WIN_BT6";
-        };
     };
 
     // Each line is one physical row, left hand then right hand.
@@ -416,9 +409,9 @@
         // No transparent bindings: unrelated keys cannot type or click here.
         L2_bt_select {
             bindings = <
-&none                      &none                      &none                      &none                      &none                          &win_bt0                   &mac_bt1                   &win_bt2                   &mac_bt3                   &win_bt4
-&bt BT_DISC 0              &bt BT_DISC 1              &bt BT_DISC 2              &bt BT_DISC 3              &bt BT_DISC 4                  &mac_bt5                   &win_bt6                   &none                      &none                      &tog 2
-&bt BT_DISC 5              &bt BT_DISC 6              &none                      &none                      &none                      &tog 2                         &none                      &none                      &none                      &none                      &none                      &none
+&none                      &none                      &none                      &none                      &none                          &auto_bt0                   &auto_bt1                   &auto_bt2                   &auto_bt3                   &auto_bt4
+&bt BT_DISC 0              &bt BT_DISC 1              &bt BT_DISC 2              &bt BT_DISC 3              &bt BT_DISC 4                  &host_os 2                   &none                      &none                      &none                      &tog 2
+&none                      &none                      &none                      &none                      &none                      &tog 2                         &none                      &none                      &none                      &none                      &none                      &none
 &bt BT_PRV                 &none                      &bt BT_NXT                 &studio_exit               &none                      &none                          &none                      &none                                                                            &none                      &none
             >;
         };

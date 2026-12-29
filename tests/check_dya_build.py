@@ -4,9 +4,9 @@ import pickle, re, subprocess, sys
 workspace=Path('/workspaces/torabo')
 root=workspace/'build/torabo_tsuki_lp_right_central'
 config=(root/'zephyr/.config').read_text()
-for flag in ('BT_MAX_CONN=8','BT_MAX_PAIRED=8','ZMK_STUDIO_LOCKING=y','ZMK_BLE_MANAGEMENT_STUDIO_RPC=y','ZMK_SETTINGS_RPC_STUDIO=y','ZMK_RUNTIME_INPUT_PROCESSOR_STUDIO_RPC=y','ZMK_SPLIT_RELAY_EVENT=y'):
+for flag in ('BT_MAX_CONN=6','BT_MAX_PAIRED=6','ZMK_STUDIO_LOCKING=y','ZMK_BLE_MANAGEMENT_STUDIO_RPC=y','ZMK_SETTINGS_RPC_STUDIO=y','ZMK_RUNTIME_INPUT_PROCESSOR_STUDIO_RPC=y','ZMK_SPLIT_RELAY_EVENT=y'):
     assert 'CONFIG_'+flag+'\n' in config, flag
-print('PASS: seven hosts + split bond, Studio lock and DYA RPC enabled')
+print('PASS: five hosts + split bond, Studio lock and DYA RPC enabled')
 left=(workspace/'build/torabo_tsuki_lp_left_peripheral/zephyr/.config').read_text()
 assert 'CONFIG_ZMK_SPLIT_RELAY_EVENT=y\n' in left
 assert 'CONFIG_ZMK_SETTINGS_RPC=y\n' in left
@@ -66,7 +66,7 @@ print('PASS: independent mouse/scroll/pad defaults; OS speeds, gestures and axis
 headers=list(root.rglob('ble_management.pb.h'))
 assert len(headers)==1, headers
 header=headers[0]
-assert re.search(r'ProfileInfo profiles\[8\]',header.read_text()),header
+assert re.search(r'ProfileInfo profiles\[6\]',header.read_text()),header
 nanopb=workspace/'modules/lib/nanopb'
 command=['gcc','-std=c11','-Wall','-Wextra','-Werror','-I',str(header.parents[2]),'-I',str(header.parents[3]),'-I',str(nanopb),'/repo/tests/test_dya_ble_profiles.c',str(header.with_suffix('.c')),str(nanopb/'pb_common.c'),str(nanopb/'pb_encode.c'),str(nanopb/'pb_decode.c'),'-o','/tmp/test-dya-ble']
 subprocess.run(command,check=True)

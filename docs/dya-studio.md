@@ -24,11 +24,11 @@ Studioは起動時にロックされます。解除キーはL2の位置35（通�
 | 画面 | この構成での対応 |
 | --- | --- |
 | キーマップ | キー割り当て・レイヤー名・物理レイアウト |
-| 接続先 | Bluetoothの7スロットの一覧・名前・選択・登録削除、USB／BLE出力優先 |
+| 接続先 | Bluetoothの5スロットの一覧・名前・選択・登録削除、USB／BLE出力優先 |
 | ポインティング | 下表の3プロセッサーを個別に調整 |
 | デバイス設定 | 左右のアイドル・スリープ時間の取得と変更（split relay） |
 
-キーボード上の接続先キーは、これまで通り偶数スロットをWindows、奇数をMac配列へ切り替えます。DYA Studioからの接続先選択はBluetoothスロットだけを変えるので、配列も変える場合は `T＋Y`（Windows）／`G＋H`（Mac）を押します。
+USB・Bluetoothとも出力中の接続先からWindows／Macを推定します。判別できないときは現在の配列を維持します。基本層で T＋Y → Windows 固定、G＋H → Mac 固定。BTでは接続先ごとに記憶し、USBではケーブルを抜くまで有効です。接続管理で H → 現在の出力先を自動判別に戻す → Esc／Enter で終了。
 
 | プロセッサー名 | 入力 → 調整先 | 既定値 |
 | --- | --- | --- |
@@ -42,7 +42,7 @@ Studioは起動時にロックされます。解除キーはL2の位置35（通�
 
 親指のタブ切替、F配列のウィンドウ配置は専用のジェスチャー経路を使います。`mouse`・`scroll`・`pad` の調整ではジェスチャーのしきい値を変えません。Enter保持中のH／J／Kによる縦横制限は、`scroll` の後段で適用します。
 
-既存37コンボと8マクロはファームウェアで定義しています。接続不具合の切り分けのため、Studioからのコンボ・マクロ編集は無効です。
+既存37コンボと6マクロはファームウェアで定義しています。接続不具合の切り分けのため、Studioからのコンボ・マクロ編集は無効です。
 
 ## 実装の参照先
 
@@ -50,14 +50,14 @@ Studioは起動時にロックされます。解除キーはL2の位置35（通�
 - 元にした対応版：[sekigon-gonnoc/zmk-keyboard-torabo-tsuki-lp `v0.3+dya-studio`](https://github.com/sekigon-gonnoc/zmk-keyboard-torabo-tsuki-lp/tree/0e8625d1bb26de8ea6f9a22698f8b8088e6b5346)。
 - ZMK本体：**v0.3ベース**の [cormoran/zmk `v0.3-branch+dya`](https://github.com/cormoran/zmk/tree/4493783ef88ce2e653bf8217c92ee17140df71e3) をコミット固定。Zephyrは3.5のままです。DYA拡張RPCのためのフォークで、v0.4への更新ではありません。
 - Settings RPCとRuntime Input Processor：提供元の `zmk-v0.3.0.0` タグのコミットに固定。最新版mainはv0.3とAPIが異なるため追従しません。
-- BLE管理：同じv0.3タグを `modules/dya-ble-management/` にMITライセンス付きで取り込み。上流の返信配列は5枠固定なので、`CONFIG_BT_MAX_PAIRED` から生成し、7枠を安全に列挙できることをコンパイル時に検証します。
+- BLE管理：同じv0.3タグを `modules/dya-ble-management/` にMITライセンス付きで取り込み。上流の返信配列は5枠固定なので、`CONFIG_BT_MAX_PAIRED` から生成し、5枠を安全に列挙できることをコンパイル時に検証します。
 - Studioの独自ビヘイビア表示は、引数がない親指Shift、既存のスクロール軸選択に対応しています。
 
 ## 確認方法
 
-ローカルDockerで左右の通常ファームウェアをビルドします。`settings_reset` は明示的な `-Target reset` だけで生成し、通常更新では書き込みません。生成された右側の`.config`でDYA RPCと8つの接続／登録枠（ホスト7＋左右間1）、DTSで3つのRuntime Input Processorと既存のOS別速度・ジェスチャー経路を確認します。`tests/test_dya_ble_profiles.c` は実際の生成protobufとnanopbを使い、7枠の一覧をエンコード・デコードするホスト検証です。
+ローカルDockerで左右の通常ファームウェアをビルドします。`settings_reset` は明示的な `-Target reset` だけで生成し、通常更新では書き込みません。生成された右側の`.config`でDYA RPCと6つの接続／登録枠（ホスト5＋左右間1）、DTSで3つのRuntime Input Processorと既存のOS別速度・ジェスチャー経路を確認します。`tests/test_dya_ble_profiles.c` は実際の生成protobufとnanopbを使い、5枠の一覧をエンコード・デコードするホスト検証です。
 
-左右の通常構成をビルドしたあと、次のコマンドで生成設定・入力経路・7枠のprotobufをまとめて検証できます。
+左右の通常構成をビルドしたあと、次のコマンドで生成設定・入力経路・5枠のprotobufをまとめて検証できます。
 
 ```powershell
 $image = (Get-Content .\scripts\zmk-build-image.txt -Raw).Trim()
@@ -66,4 +66,4 @@ docker run --rm --mount "type=bind,source=$PWD,target=/repo,readonly" --mount ty
 
 ローカルで3構成のクリーンビルド、上記の生成物検証、親指Shift・タブ切替・スクロール軸制限の既存ホストテストを確認済みです。
 
-書き込み後はUSB接続・解除・配列の読込／保存、3プロセッサーの調整と再起動後の保存、スロット0〜6の一覧、左右の設定取得・変更、Windows／Macの既存ジェスチャーとスクロールを確認してください。実機でのDYA接続・保存は未確認です。
+書き込み後はUSB接続・解除・配列の読込／保存、3プロセッサーの調整と再起動後の保存、スロット0〜4の一覧、左右の設定取得・変更、Windows／Macの既存ジェスチャーとスクロールを確認してください。実機でのDYA接続・保存は未確認です。

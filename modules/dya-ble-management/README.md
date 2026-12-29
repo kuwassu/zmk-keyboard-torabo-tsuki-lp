@@ -1,4 +1,4 @@
-# DYA BLE management for seven host profiles
+# DYA BLE management for five host profiles
 
 Vendored firmware-only sources from
 [cormoran/zmk-module-ble-management](https://github.com/cormoran/zmk-module-ble-management/tree/851661cd21f2aded8ec649da86e01a207dc4b973),
@@ -9,7 +9,7 @@ Changes:
 
 - Generate `ble_management.options` from `.options.in` using `CONFIG_BT_MAX_PAIRED`
   instead of the upstream fixed `max_count:5`. The handler enumerates
-  `ZMK_BLE_PROFILE_COUNT` entries; this keyboard has seven hosts plus one split bond.
+  `ZMK_BLE_PROFILE_COUNT` entries; this keyboard has five hosts plus one split bond.
 - Assert at compile time that the generated array can contain every host profile.
 - Omit the unused include directory from CMake. The original protocol and RPC
   subsystem identifier are unchanged, so DYA Studio uses its BLE management UI.
