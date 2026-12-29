@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 #define DT_DRV_COMPAT torabo_behavior_host_os
 #include <string.h>
+#include <stddef.h>
+#include <zmk/usb.h>
 #include <zephyr/settings/settings.h>
 #include <drivers/behavior.h>
 #include <zmk/behavior.h>
@@ -51,8 +53,13 @@ int __wrap_settings_register(struct settings_handler *h) {
 struct choice {
     bt_addr_le_t peer;
     uint8_t detected;
-    uint8_t manual;
+    // Previous firmware stored a zero here. Reuse that byte for the fallback
+    // so the peer and its detected OS remain readable after the update.
+    uint8_t fallback;
+    uint8_t manual; // session only, never written to settings
 };
+#define STORED_SIZE offsetof(struct choice, manual)
+static atomic_t settings_ready;
 static struct choice profiles[ZMK_BLE_PROFILE_COUNT];
 static struct choice usb;
 static K_MUTEX_DEFINE(lock);
@@ -60,19 +67,16 @@ static atomic_t dirty;
 
 static int load_profile(const char *name, size_t len, settings_read_cb read, void *arg) {
     if (!name || strlen(name) != 1 || name[0] < '0' || name[0] >= '0' + ARRAY_SIZE(profiles) ||
-        len != sizeof(struct choice)) {
+        len != STORED_SIZE) {
         return -EINVAL;
     }
-    struct choice value;
+    struct choice value = {0};
     if (read(arg, &value, len) != len) {
         return -EIO;
     }
-    // Older firmware saved manual overrides. Keep its detected OS only.
-    value.manual = ZMK_OS_UNKNOWN;
     profiles[name[0] - '0'] = value;
     return 0;
 }
-SETTINGS_STATIC_HANDLER_DEFINE(host_os, "host_os", NULL, load_profile, NULL, NULL);
 
 static struct choice *profile(int i) {
     if (i < 0 || i >= ARRAY_SIZE(profiles) || zmk_ble_profile_is_open(i)) {
@@ -88,7 +92,12 @@ static struct choice *profile(int i) {
 
 static struct choice *selected(void) {
     struct zmk_endpoint_instance ep = zmk_endpoints_selected();
-    return ep.transport == ZMK_TRANSPORT_USB ? &usb : profile(ep.ble.profile_index);
+    // Endpoints are initialized before settings_load(). Until a link comes
+    // up, the cached endpoint can still be the default transport or BT0.
+    if (ep.transport == ZMK_TRANSPORT_USB && zmk_usb_is_hid_ready()) {
+        return &usb;
+    }
+    return profile(zmk_ble_active_profile_index());
 }
 
 static void apply(enum zmk_os os) {
@@ -100,11 +109,21 @@ static void apply(enum zmk_os os) {
     }
 }
 
+static enum zmk_os effective_os(const struct choice *p) {
+    if (p->manual != ZMK_OS_UNKNOWN) {
+        return p->manual;
+    }
+    return p->detected != ZMK_OS_UNKNOWN ? p->detected : p->fallback;
+}
+
 static void refresh(struct k_work *work) {
+    if (!atomic_get(&settings_ready)) {
+        return;
+    }
     k_mutex_lock(&lock, K_FOREVER);
     struct choice *p = selected();
     if (p) {
-        apply(p->manual ? p->manual : p->detected);
+        apply(effective_os(p));
     }
     k_mutex_unlock(&lock);
     for (int i = 0; i < ARRAY_SIZE(profiles); i++) {
@@ -114,12 +133,19 @@ static void refresh(struct k_work *work) {
             k_mutex_lock(&lock, K_FOREVER);
             struct choice value = profiles[i];
             k_mutex_unlock(&lock);
-            value.manual = ZMK_OS_UNKNOWN;
-            settings_save_one(key, &value, sizeof(value));
+            settings_save_one(key, &value, STORED_SIZE);
         }
     }
 }
 static K_WORK_DEFINE(update, refresh);
+
+// Restore even if a bonded host skips service discovery on reconnect.
+static int restore_layout(void) {
+    atomic_set(&settings_ready, 1);
+    k_work_submit(&update);
+    return 0;
+}
+SETTINGS_STATIC_HANDLER_DEFINE(host_os, "host_os", NULL, load_profile, restore_layout, NULL);
 
 void zmk_os_detection_report_usb(enum zmk_os os) {
     k_mutex_lock(&lock, K_FOREVER);
@@ -173,6 +199,10 @@ static int choose(struct zmk_behavior_binding *b, struct zmk_behavior_binding_ev
     struct choice *p = selected();
     if (p) {
         p->manual = os;
+        if (p != &usb && os != ZMK_OS_UNKNOWN && p->fallback != os) {
+            p->fallback = os;
+            atomic_set_bit(&dirty, p - profiles);
+        }
     }
     apply(os);
     k_mutex_unlock(&lock);
