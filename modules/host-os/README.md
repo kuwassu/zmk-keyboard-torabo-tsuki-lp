@@ -8,8 +8,8 @@ under MIT (see LICENSE). This port targets the pinned v0.3 fork only.
   returns the original permission result unchanged and samples successful
   reads. Only connections with a ZMK host profile can affect a layout.
 * The settings wrapper limits the legacy active profile index to BT0–4.
-  The address, inferred OS and optional override are stored in host_os/N.
+  Only the peer address and inferred OS persist in host_os/N.
 * Only L1 changes. L0 remains the base, and held layers, including L2, survive.
   Inconclusive detection preserves the current layout. Manual choice wins.
-  USB overrides last until unplug. BLE overrides stay with the saved peer.
+  USB overrides last until unplug. BLE overrides expire on profile change or reboot.
 * Before changing Zephyr, recheck the wrapped APIs, layer calls and BOS.

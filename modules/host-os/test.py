@@ -12,8 +12,33 @@ for spec in ('ble', 'usb'):
     begin = code.index(f'enum zmk_os zmk_os_classify_{spec}(')
     source += code[begin:code.index('\n}', begin)+2] + '\n'
 
+layout = (here / "layout.c").read_text()
+source += """
+#define ARRAY_SIZE(a) (sizeof(a) / sizeof((a)[0]))
+#define k_mutex_lock(...)
+#define k_mutex_unlock(...)
+#define k_work_submit(...)
+#define ZMK_EV_EVENT_BUBBLE 0
+typedef struct zmk_ble_active_profile_changed { uint8_t index; } zmk_event_t;
+#define as_zmk_ble_active_profile_changed(e) (e)
+struct { uint8_t detected, manual; } profiles[5];
+"""
+source += layout[layout.index('static int on_endpoint('):layout.index('ZMK_LISTENER(host_layout')]
 source += """
 int main(void) {
+    const zmk_event_t bt0 = {0}, bt1 = {1}, bt4 = {4};
+    profiles[0].detected = ZMK_OS_MACOS;
+    profiles[0].manual = ZMK_OS_WINDOWS;
+    on_endpoint(&bt0);
+    assert(profiles[0].manual == ZMK_OS_WINDOWS);
+    on_endpoint(&bt1);
+    assert(profiles[0].manual == ZMK_OS_UNKNOWN);
+    on_endpoint(&bt0);
+    assert(profiles[0].manual == ZMK_OS_UNKNOWN && profiles[0].detected == ZMK_OS_MACOS);
+    profiles[0].manual = ZMK_OS_WINDOWS;
+    on_endpoint(&bt4);
+    assert(profiles[0].manual == ZMK_OS_UNKNOWN);
+
     struct usb_fp_stats usb = {0};
     assert(zmk_os_classify_usb(&usb) == ZMK_OS_UNKNOWN);
     usb.string_request_count = 3;
@@ -41,4 +66,4 @@ with tempfile.TemporaryDirectory() as tmp:
     subprocess.run(['cc','-Wall','-Werror','-std=c11','-x','c','-','-o',binary],
                    input=source, text=True, check=True)
     subprocess.run([binary],check=True)
-print('PASS: USB and BLE fingerprints')
+print('PASS: USB and BLE fingerprints, same-slot reconnect and temporary overrides')

@@ -102,7 +102,7 @@
   <section id="bluetooth" aria-labelledby="bluetooth-title">
     <div class="section-heading"><h2 id="bluetooth-title">Bluetooth 接続・切替</h2><p>接続先の選択と切断は別の操作です。</p></div>
     <div class="notice bluetooth-entry"><strong>まず接続管理を開く：</strong>入力を止めて <kbd>J＋K＋L＋Enter</kbd> をほぼ同時に押し、すべて離します。キャンセルは <kbd>Enter</kbd> または <kbd>Esc</kbd>。</div>
-    <article class="card"><h3>OS自動判別</h3><p>USB・Bluetoothとも出力中の接続先からWindows／Macを推定します。判別できないときは現在の配列を維持します。</p><p>基本層で T＋Y → Windows 固定、G＋H → Mac 固定。BTでは接続先ごとに記憶し、USBではケーブルを抜くまで有効です。接続管理で H → 現在の出力先を自動判別に戻す → Esc／Enter で終了。</p><details><summary>切り替わらないとき</summary><p>BTの初回判別にはペアリング時の通信を使います。既存の登録や再接続では通信が省略されることがあります。誤判定時は手動で指定してください。USBで充電しながらBT側を設定するときは、先に出力先をBTにします。</p></details></article>
+    <article class="card"><h3>OS自動判別</h3><p>USB・Bluetoothとも出力中の接続先からWindows／Macを推定します。判別できないときは現在の配列を維持します。</p><p>基本層で T＋Y → Windows 固定、G＋H → Mac 固定。BTの手動固定は別の枠に移ると解除されます。直接選択でも前・次でも、BT0 → BT1 → BT0 と戻ると自動判別です。再起動でも解除されます。USBではケーブルを抜くまで有効です。接続管理で H → 現在の出力先を自動判別に戻す → Esc／Enter で終了。</p><details><summary>切り替わらないとき</summary><p>BTの初回判別にはペアリング時の通信を使います。既存の登録や再接続では通信が省略されることがあります。誤判定時は手動で指定してください。USBで充電しながらBT側を設定するときは、先に出力先をBTにします。</p></details></article>
     <article class="card"><h3>右側のLEDでBT層を確認</h3>
       <div class="operation-row"><span>BT層　●　　　●</span><span class="result-arrow">→</span><strong>1.5秒に1回</strong></div>
       <div class="operation-row"><span>退出　● ●</span><span class="result-arrow">→</span><strong>2回光って終了</strong></div>

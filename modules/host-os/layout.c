@@ -67,6 +67,8 @@ static int load_profile(const char *name, size_t len, settings_read_cb read, voi
     if (read(arg, &value, len) != len) {
         return -EIO;
     }
+    // Older firmware saved manual overrides. Keep its detected OS only.
+    value.manual = ZMK_OS_UNKNOWN;
     profiles[name[0] - '0'] = value;
     return 0;
 }
@@ -112,6 +114,7 @@ static void refresh(struct k_work *work) {
             k_mutex_lock(&lock, K_FOREVER);
             struct choice value = profiles[i];
             k_mutex_unlock(&lock);
+            value.manual = ZMK_OS_UNKNOWN;
             settings_save_one(key, &value, sizeof(value));
         }
     }
@@ -143,6 +146,19 @@ void zmk_os_detection_report_ble_detected(uint8_t i, enum zmk_os os) {
 }
 
 static int on_endpoint(const zmk_event_t *eh) {
+    const struct zmk_ble_active_profile_changed *change =
+        as_zmk_ble_active_profile_changed(eh);
+    if (change) {
+        // Clear on the event itself: rapid BT0 -> BT1 -> BT0 may coalesce
+        // into a single refresh. Reconnecting the same slot is not a switch.
+        k_mutex_lock(&lock, K_FOREVER);
+        for (int i = 0; i < ARRAY_SIZE(profiles); ++i) {
+            if (i != change->index) {
+                profiles[i].manual = ZMK_OS_UNKNOWN;
+            }
+        }
+        k_mutex_unlock(&lock);
+    }
     k_work_submit(&update);
     return ZMK_EV_EVENT_BUBBLE;
 }
@@ -157,9 +173,6 @@ static int choose(struct zmk_behavior_binding *b, struct zmk_behavior_binding_ev
     struct choice *p = selected();
     if (p) {
         p->manual = os;
-        if (p != &usb) {
-            atomic_set_bit(&dirty, p - profiles);
-        }
     }
     apply(os);
     k_mutex_unlock(&lock);
